@@ -228,7 +228,7 @@
                     </div>
                     <div class="text-right hidden sm:block flex-shrink-0">
                         <span class="bg-sky-900/60 border border-sky-400/40 px-3 py-1.5 rounded-xl text-xs font-bold block">
-                            Максимум: <strong class="text-amber-300 text-sm">12 балів</strong> (+2 бонус)
+                            Максимум: <strong class="text-amber-300 text-sm">12 балів</strong>
                         </span>
                     </div>
                 </div>
@@ -415,7 +415,7 @@
                             <span class="bg-amber-400 text-sky-950 w-8 h-8 rounded-xl inline-flex items-center justify-center font-black shadow-sm flex-shrink-0">4</span>
                             Масштаб на карті
                         </h2>
-                        <span class="bg-sky-700 text-white text-xs font-bold px-3 py-1 rounded-full">3 бали (по 1,5 б.)</span>
+                        <span class="bg-sky-700 text-white text-xs font-bold px-3 py-1 rounded-full">2 бали (по 1 б.)</span>
                     </div>
 
                     <div class="p-5 sm:p-6 space-y-4">
@@ -458,7 +458,7 @@
                             <span class="bg-amber-400 text-sky-950 w-8 h-8 rounded-xl inline-flex items-center justify-center font-black shadow-sm flex-shrink-0">5</span>
                             Поділ числа у даному відношенні
                         </h2>
-                        <span class="bg-sky-700 text-white text-xs font-bold px-3 py-1 rounded-full">3 бали</span>
+                        <span class="bg-sky-700 text-white text-xs font-bold px-3 py-1 rounded-full">2 бали</span>
                     </div>
                     <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <p class="text-slate-800 text-base sm:text-lg font-semibold leading-relaxed">
@@ -475,23 +475,24 @@
                     </div>
                 </section>
 
-                <!-- ДОДАТКОВЕ ЗАВДАННЯ ВІД КРАБА ГОШІ (+2 бонус) -->
-                <section id="card-bonus" class="bg-gradient-to-r from-amber-50 via-yellow-50 to-amber-100/70 rounded-3xl shadow-md border-2 border-dashed border-amber-500 overflow-hidden">
-                    <div class="bg-amber-400/90 px-5 sm:px-6 py-3 flex flex-wrap justify-between items-center gap-2">
+                <!-- ЗАВДАННЯ 6 (2 бали) -->
+                <section id="card-6" class="bg-white rounded-3xl shadow-md border-2 border-slate-200 overflow-hidden">
+                    <div class="bg-sky-100/80 border-b border-sky-200 px-5 sm:px-6 py-3 flex flex-wrap justify-between items-center gap-2">
                         <h2 class="font-extrabold text-sky-950 text-lg flex items-center gap-2">
-                            <span class="text-2xl">🦀</span>
-                            Супер-клешня від краба Гоші (додаткове завдання)
+                            <span class="bg-amber-400 text-sky-950 w-8 h-8 rounded-xl inline-flex items-center justify-center font-black shadow-sm flex-shrink-0">6</span>
+                            Задача на відношення сторін трикутника
                         </h2>
-                        <span class="bg-sky-950 text-amber-300 text-xs font-extrabold px-3 py-1 rounded-full">+2 бонусні бали</span>
+                        <span class="bg-sky-700 text-white text-xs font-bold px-3 py-1 rounded-full">2 бали</span>
                     </div>
                     <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <p class="text-slate-900 text-base sm:text-lg font-bold leading-relaxed">
+                        <p class="text-slate-800 text-base sm:text-lg font-semibold leading-relaxed">
                             Периметр трикутника дорівнює <strong>84 см</strong>, а довжини його сторін відносяться як <strong>3 : 5 : 6</strong>. Знайдіть довжину найбільшої сторони трикутника.
                         </p>
                         <div class="flex items-center gap-2 flex-shrink-0 self-end sm:self-center">
-                            <input type="text" inputmode="decimal" id="qBonus_val" placeholder="?" aria-label="Бонус" class="ans-input w-24 !border-amber-500">
-                            <span class="text-sm font-extrabold text-amber-900">см</span>
-                            <span id="badge-bonus" class="hidden text-xl"></span>
+                            <span class="text-sm font-bold text-slate-600">Відповідь:</span>
+                            <input type="text" inputmode="decimal" id="q6_val" placeholder="?" aria-label="Відповідь 6" class="ans-input w-24">
+                            <span class="text-sm font-bold text-slate-600">см</span>
+                            <span id="badge-6" class="hidden text-xl"></span>
                         </div>
                     </div>
                 </section>
@@ -1243,10 +1244,10 @@
                 q2a: { label: '2а) Пропорція x : 6 = 15 : 18', ...checkSingleValue('q2a', 'q2a_val', 1), max: 1 },
                 q2b: { label: '2б) Пропорція 12/x = 4/7', ...checkSingleValue('q2b', 'q2b_val', 1), max: 1 },
                 q3:  { label: '3) Автомобіль (7 год)', ...checkSingleValue('q3', 'q3_val', 2, ' км'), max: 2 },
-                q4a: { label: '4а) Масштаб 1 : 2 000 000', ...checkSingleValue('q4a', 'q4a_val', 1.5, ' км'), max: 1.5 },
-                q4b: { label: '4б) Масштаб 1 : 3 000 000', ...checkSingleValue('q4b', 'q4b_val', 1.5, ' см'), max: 1.5 },
-                q5:  { label: '5) Поділ 144 у відношенні 3:4:5', ...checkTriple5(3), max: 3 },
-                bonus: { label: '🦀 Супер-клешня (найбільша сторона)', ...checkSingleValue('bonus', 'qBonus_val', 2, ' см'), max: 2 }
+                q4a: { label: '4а) Масштаб 1 : 2 000 000', ...checkSingleValue('q4a', 'q4a_val', 1, ' км'), max: 1 },
+                q4b: { label: '4б) Масштаб 1 : 3 000 000', ...checkSingleValue('q4b', 'q4b_val', 1, ' см'), max: 1 },
+                q5:  { label: '5) Поділ 144 у відношенні 3:4:5', ...checkTriple5(2), max: 2 },
+                q6:  { label: '6) Найбільша сторона трикутника', ...checkSingleValue('bonus', 'q6_val', 2, ' см'), max: 2 }
             };
 
             highlightTaskCard('card-1a', 'badge-1a', results.q1a.status);
@@ -1257,12 +1258,12 @@
             highlightTaskCard('card-4a', 'badge-4a', results.q4a.status);
             highlightTaskCard('card-4b', 'badge-4b', results.q4b.status);
             highlightTaskCard('card-5', 'badge-5', results.q5.status);
-            highlightTaskCard('card-bonus', 'badge-bonus', results.bonus.status);
+            highlightTaskCard('card-6', 'badge-6', results.q6.status);
 
-            const mainKeys = ['q1a', 'q1b', 'q2a', 'q2b', 'q3', 'q4a', 'q4b', 'q5'];
+            const mainKeys = ['q1a', 'q1b', 'q2a', 'q2b', 'q3', 'q4a', 'q4b', 'q5', 'q6'];
             const baseScore = mainKeys.reduce((acc, k) => acc + results[k].points, 0);
-            const bonusScore = results.bonus.points;
-            const finalGrade12 = Math.min(12, Math.round((baseScore + bonusScore) * 100) / 100);
+            const bonusScore = 0;
+            const finalGrade12 = Math.min(12, Math.round(baseScore * 100) / 100);
             const nowStr = new Date().toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
 
             window.endZoomPause();
@@ -1279,9 +1280,7 @@
             document.getElementById('resultStudentName').textContent = studentName;
             document.getElementById('resultTimestamp').textContent = `Здано о ${nowStr} • Пристрій: ${DEVICE_TYPE} • Фото: ${attachedPhotos.length} шт.`;
             document.getElementById('resultTotalScore').textContent = `${finalGrade12} / 12`;
-            document.getElementById('resultBonusText').textContent = bonusScore > 0
-                ? `(Основні завдання: ${baseScore} б. + Супер-клешня: +${bonusScore} б.)`
-                : `(Основні завдання: ${baseScore} з 12 б.)`;
+            document.getElementById('resultBonusText').textContent = `(6 завдань по 2 бали)`;
 
             const banner = document.getElementById('resultFeedbackBanner');
             if (finalGrade12 >= 10) {

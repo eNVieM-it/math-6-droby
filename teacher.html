@@ -128,7 +128,7 @@
                     <button onclick="setBroadcastTask('3')" data-bt="3" class="bt-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-200 text-slate-800 hover:bg-slate-300">№3</button>
                     <button onclick="setBroadcastTask('4')" data-bt="4" class="bt-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-200 text-slate-800 hover:bg-slate-300">№4</button>
                     <button onclick="setBroadcastTask('5')" data-bt="5" class="bt-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-200 text-slate-800 hover:bg-slate-300">№5</button>
-                    <button onclick="setBroadcastTask('bonus')" data-bt="bonus" class="bt-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-200 text-amber-950 hover:bg-amber-300">🦀 Бонус</button>
+                    <button onclick="setBroadcastTask('6')" data-bt="6" class="bt-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-200 text-slate-800 hover:bg-slate-300">№6</button>
                 </div>
 
                 <div class="flex items-center gap-2">
@@ -151,7 +151,7 @@
                     <h1 class="text-xl sm:text-3xl font-black mt-1">«Відношення, пропорції, масштаб та поділ у відношенні»</h1>
                 </div>
                 <div class="bg-sky-950/50 border border-sky-300/40 px-4 py-2 rounded-2xl text-sm font-bold">
-                    🦀 Краб Гоша • Максимум <strong class="text-amber-300">12 балів</strong> (+2 бонус)
+                    🦀 Краб Гоша • Максимум <strong class="text-amber-300">12 балів</strong> (6 завдань по 2 б.)
                 </div>
             </div>
 
@@ -214,7 +214,7 @@
                             <span class="bg-amber-400 text-sky-950 w-8 h-8 rounded-xl inline-flex items-center justify-center font-black">4</span>
                             Масштаб на карті
                         </h2>
-                        <span class="bg-sky-700 text-white text-xs font-bold px-3 py-1 rounded-full">3 бали (по 1,5 б.)</span>
+                        <span class="bg-sky-700 text-white text-xs font-bold px-3 py-1 rounded-full">2 бали (по 1 б.)</span>
                     </div>
                     <div class="p-6 space-y-3 b-text font-semibold text-slate-900">
                         <p><strong class="text-amber-700">а)</strong> Відстань між двома містами на карті з масштабом <strong>1 : 2 000 000</strong> дорівнює <strong>4,5 см</strong>. Знайдіть реальну відстань у кілометрах.</p>
@@ -228,22 +228,22 @@
                             <span class="bg-amber-400 text-sky-950 w-8 h-8 rounded-xl inline-flex items-center justify-center font-black">5</span>
                             Поділ числа у даному відношенні
                         </h2>
-                        <span class="bg-sky-700 text-white text-xs font-bold px-3 py-1 rounded-full">3 бали</span>
+                        <span class="bg-sky-700 text-white text-xs font-bold px-3 py-1 rounded-full">2 бали</span>
                     </div>
                     <div class="p-6 b-text font-semibold text-slate-900 leading-relaxed">
                         Поділіть число <strong>144</strong> у відношенні <strong>3 : 4 : 5</strong>. Запишіть три отримані числа у порядку зростання.
                     </div>
                 </div>
 
-                <div class="broadcast-card bg-gradient-to-r from-amber-50 via-yellow-50 to-amber-100/70 rounded-3xl shadow-md border-2 border-dashed border-amber-500 overflow-hidden" data-task="bonus">
-                    <div class="bg-amber-400/90 px-6 py-3 flex justify-between items-center">
+                <div class="broadcast-card bg-white rounded-3xl shadow-md border-2 border-sky-200 overflow-hidden" data-task="6">
+                    <div class="bg-sky-100/80 px-6 py-3 flex justify-between items-center border-b border-sky-200">
                         <h2 class="font-extrabold text-sky-950 text-lg sm:text-xl flex items-center gap-2">
-                            <span class="text-2xl">🦀</span>
-                            Супер-клешня від краба Гоші (додаткове завдання)
+                            <span class="bg-amber-400 text-sky-950 w-8 h-8 rounded-xl inline-flex items-center justify-center font-black">6</span>
+                            Задача на відношення сторін трикутника
                         </h2>
-                        <span class="bg-sky-950 text-amber-300 text-xs font-extrabold px-3 py-1 rounded-full">+2 бонусні бали</span>
+                        <span class="bg-sky-700 text-white text-xs font-bold px-3 py-1 rounded-full">2 бали</span>
                     </div>
-                    <div class="p-6 b-text font-bold text-slate-900 leading-relaxed">
+                    <div class="p-6 b-text font-semibold text-slate-900 leading-relaxed">
                         Периметр трикутника дорівнює <strong>84 см</strong>, а довжини його сторін відносяться як <strong>3 : 5 : 6</strong>. Знайдіть довжину найбільшої сторони трикутника.
                     </div>
                 </div>
@@ -310,7 +310,7 @@
                         <span><strong>4а)</strong> 90 км</span>
                         <span><strong>4б)</strong> 4 см</span>
                         <span><strong>5)</strong> 36, 48, 60</span>
-                        <span><strong>Бонус:</strong> 36 см</span>
+                        <span><strong>6)</strong> 36 см</span>
                     </div>
                     <span id="answerKeyHiddenNotice" class="font-bold text-amber-900">
                         <i class="fa-solid fa-eye-slash mr-1"></i> Ключ відповідей приховано (безпечно для демонстрації екрана в Zoom).
@@ -776,13 +776,13 @@
             listEl.innerHTML = filtered.map((sub, idx) => {
                 const r = sub.results || {};
                 const ac = getAntiCheatMetrics(sub);
-                const qKeys = ['q1a', 'q1b', 'q2a', 'q2b', 'q3', 'q4a', 'q4b', 'q5', 'bonus'];
+                const qKeys = ['q1a', 'q1b', 'q2a', 'q2b', 'q3', 'q4a', 'q4b', 'q5', 'q6'];
                 const badgesHtml = qKeys.map(k => {
-                    const item = r[k];
+                    const item = r[k] || (k === 'q6' ? r.bonus : null);
                     if (!item) return '';
                     const bg = item.status === 'correct' ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
                              : (item.status === 'partial' ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-red-100 text-red-800 border-red-300');
-                    const shortName = k === 'bonus' ? '🦀Б' : k.replace('q', '');
+                    const shortName = k.replace('q', '');
                     return `<span class="px-2 py-1 rounded-lg border text-xs font-bold ${bg}" title="${escapeHtml(item.label)}: ${escapeHtml(item.note)}">
                         ${shortName}: <strong>${escapeHtml(item.userStr)}</strong>
                     </span>`;
@@ -920,7 +920,7 @@
             const headers = [
                 "Учень", "Пристрій", "Час здачі", "Оцінка (з 12)", "Основні бали", "Бонус",
                 "Тривалі виходи (>8 с)", "Паузи Zoom", "Короткі (<=8 с)", "Поза тестом (сек)",
-                "1а", "1б", "2а", "2б", "3", "4а", "4б", "5", "Бонус"
+                "1а", "1б", "2а", "2б", "3", "4а", "4б", "5", "6"
             ];
             const rows = all.map(s => {
                 const r = s.results || {};
@@ -931,7 +931,7 @@
                     s.submittedAt || '',
                     s.finalGrade12,
                     s.baseScore,
-                    s.bonusScore,
+                    s.bonusScore || 0,
                     ac.suspicious,
                     ac.zoomPauses,
                     ac.briefSwitches,
@@ -944,7 +944,7 @@
                     r.q4a?.userStr || '',
                     r.q4b?.userStr || '',
                     r.q5?.userStr || '',
-                    r.bonus?.userStr || ''
+                    (r.q6 || r.bonus)?.userStr || ''
                 ].join(';');
             });
 

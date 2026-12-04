@@ -137,7 +137,7 @@ function doPost(e) {
       r.q4a ? r.q4a.userStr : '',
       r.q4b ? r.q4b.userStr : '',
       r.q5 ? r.q5.userStr : '',
-      r.bonus ? r.bonus.userStr : '',
+      r.q6 ? r.q6.userStr : (r.bonus ? r.bonus.userStr : ''),
       studentFolder.getUrl(),
       eventsText,
       JSON.stringify(compactRecord)
