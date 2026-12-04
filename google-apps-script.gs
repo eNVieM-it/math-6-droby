@@ -1,21 +1,16 @@
 /**
- * Google Apps Script для прийому контрольних робіт (6 клас, Краб Гоша)
+ * Google Apps Script для прийому контрольних робіт (6 клас, Пропорції — Краб Гоша)
  * на Google Диск та в Google Таблицю.
  *
- * Як розгорнути:
- * 1. Відкрийте https://script.google.com -> Новий проєкт.
- * 2. Вставте весь цей код замість шаблонного.
- * 3. Натисніть "Розгорнути" (Deploy) -> "Нове розгортання" (New deployment).
- * 4. Тип: "Веб-додаток" (Web app).
- *    - Виконувати як: "Я" (Me)
- *    - Хто має доступ: "Усі" (Anyone)
- * 5. Надайте дозволи на доступ до Google Диску та Google Таблиць.
- * 6. Скопіюйте URL веб-додатку (https://script.google.com/macros/s/.../exec)
- *    та вставте його в APPS_SCRIPT_URL у файлі firebase-config.js.
+ * Як оновити / розгорнути:
+ * 1. Відкрийте https://script.google.com -> ваш проєкт.
+ * 2. Замініть весь код на цей та збережіть (Ctrl+S).
+ * 3. Натисніть "Ввести в дію" (Deploy) -> "Керувати введеннями в дію" (Manage deployments)
+ *    -> значок олівця (Редагувати) -> Версія: "Нова версія" -> "Ввести в дію".
  */
 
-const ROOT_FOLDER_NAME = 'Контрольна_6клас_Дроби_Краб_Гоша';
-const SHEET_NAME = 'Відомість_6клас_Дроби';
+const ROOT_FOLDER_NAME = 'Контрольна_6клас_Пропорції_Краб_Гоша';
+const SHEET_NAME = 'Відомість_6клас_Пропорції';
 const TEACHER_PIN_HASH = '5ed5758d'; // хеш для 2026 (оновіть, якщо змінили PIN)
 
 function getOrCreateRootFolder() {
@@ -40,14 +35,15 @@ function getOrCreateSpreadsheet(rootFolder) {
   sheet.appendRow([
     'Час здачі',
     'Учень',
+    'Пристрій',
     'Оцінка (з 12)',
     'Основні бали',
     'Бонус',
-    'Перемикань вкладки',
-    'Втрат фокусу',
-    'Виходів з повноекрану',
+    'Тривалі виходи (підозра)',
+    'Паузи Zoom',
+    'Короткі перемикання',
     'Поза тестом (сек)',
-    '1а', '1б', '1в', '1г', '1д', '1е', 'Завд.2', 'Завд.3', 'Завд.4', 'Завд.5', 'Бонус m',
+    '1а', '1б', '2а', '2б', '3', '4а', '4б', '5', 'Бонус',
     'Папка з фото (Google Drive)',
     'Журнал активності',
     'JSON_DATA'
@@ -102,9 +98,9 @@ function doPost(e) {
       ? ac.events.map(ev => `${ev.time} - ${ev.detail}`).join(' | ')
       : 'Порушень не зафіксовано';
 
-    // Зберігаємо компактну копію без base64, але з посиланнями на фото в Google Drive
     const compactRecord = {
       studentName: payload.studentName,
+      deviceType: payload.deviceType || '',
       baseScore: payload.baseScore,
       bonusScore: payload.bonusScore,
       finalGrade12: payload.finalGrade12,
@@ -125,22 +121,21 @@ function doPost(e) {
     sheet.appendRow([
       payload.submittedAt || timeTag,
       payload.studentName || '',
+      payload.deviceType || '',
       payload.finalGrade12 || 0,
       payload.baseScore || 0,
       payload.bonusScore || 0,
-      ac.tabSwitchCount || 0,
-      ac.focusLossCount || 0,
-      ac.fullscreenExitCount || 0,
+      ac.suspiciousCount || 0,
+      ac.zoomPauseCount || 0,
+      ac.briefSwitchCount || 0,
       ac.totalAwaySeconds || 0,
       r.q1a ? r.q1a.userStr : '',
       r.q1b ? r.q1b.userStr : '',
-      r.q1v ? r.q1v.userStr : '',
-      r.q1g ? r.q1g.userStr : '',
-      r.q1d ? r.q1d.userStr : '',
-      r.q1e ? r.q1e.userStr : '',
-      r.q2 ? r.q2.userStr : '',
+      r.q2a ? r.q2a.userStr : '',
+      r.q2b ? r.q2b.userStr : '',
       r.q3 ? r.q3.userStr : '',
-      r.q4 ? r.q4.userStr : '',
+      r.q4a ? r.q4a.userStr : '',
+      r.q4b ? r.q4b.userStr : '',
       r.q5 ? r.q5.userStr : '',
       r.bonus ? r.bonus.userStr : '',
       studentFolder.getUrl(),
@@ -186,16 +181,21 @@ function doGet(e) {
     const ss = getOrCreateSpreadsheet(rootFolder);
     const sheet = ss.getSheets()[0];
     const lastRow = sheet.getLastRow();
+    const lastCol = sheet.getLastColumn();
     const submissions = [];
 
-    if (lastRow > 1) {
-      const jsonColValues = sheet.getRange(2, 23, lastRow - 1, 1).getValues();
-      for (let i = 0; i < jsonColValues.length; i++) {
-        const raw = jsonColValues[i][0];
-        if (raw) {
-          try {
-            submissions.push(JSON.parse(raw));
-          } catch (ignore) {}
+    if (lastRow > 1 && lastCol > 0) {
+      const headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0];
+      const jsonColIdx = headers.indexOf('JSON_DATA') + 1;
+      if (jsonColIdx > 0) {
+        const jsonColValues = sheet.getRange(2, jsonColIdx, lastRow - 1, 1).getValues();
+        for (let i = 0; i < jsonColValues.length; i++) {
+          const raw = jsonColValues[i][0];
+          if (raw) {
+            try {
+              submissions.push(JSON.parse(raw));
+            } catch (ignore) {}
+          }
         }
       }
     }

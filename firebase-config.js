@@ -1,11 +1,15 @@
 /**
- * Налаштування збереження робіт учнів (Google Диск / Таблиці або Firebase)
- * та PIN-коду панелі вчителя.
+ * Налаштування збереження робіт учнів (Google Диск / Таблиці або Firebase),
+ * параметрів античіту для Zoom та PIN-коду панелі вчителя.
  */
 
 window.GOSHA_CONFIG = {
     // Ідентифікатор контрольної роботи (змінюйте для нових контрольних, щоб очистити старий журнал)
-    TEST_ID: "gosha-math6-droby-v1",
+    TEST_ID: "gosha-math6-proportsii-v1",
+
+    // Параметри м'якого античіту для Zoom:
+    SHORT_SWITCH_GRACE_SECONDS: 8,
+    ZOOM_PAUSE_MAX_SECONDS: 45,
 
     // 1. GOOGLE ДИСК + GOOGLE ТАБЛИЦЯ (рекомендовано):
     // Вставте сюди URL веб-додатку Google Apps Script (https://script.google.com/macros/s/.../exec)

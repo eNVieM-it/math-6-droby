@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Панель вчителя — Математика, 6 клас (Краб Гоша)</title>
+    <title>Панель вчителя — Математика, 6 клас (Пропорції — Краб Гоша)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -18,6 +18,38 @@
         h1, h2, h3, .heading-font {
             font-family: 'Montserrat', sans-serif;
         }
+        .math-box {
+            font-family: 'Cambria Math', 'Georgia', serif;
+            display: inline-flex;
+            align-items: center;
+            vertical-align: middle;
+            line-height: 1;
+        }
+        .frac {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            vertical-align: middle;
+            margin: 0 5px;
+        }
+        .frac .num {
+            border-bottom: 2px solid #0f172a;
+            padding: 0 6px 2px 6px;
+            display: block;
+            text-align: center;
+            min-width: 26px;
+            font-weight: 700;
+        }
+        .frac .den {
+            padding: 2px 6px 0 6px;
+            display: block;
+            text-align: center;
+            min-width: 26px;
+            font-weight: 700;
+        }
+        .broadcast-size-sm .b-text { font-size: 1.05rem; }
+        .broadcast-size-md .b-text { font-size: 1.3rem; }
+        .broadcast-size-lg .b-text { font-size: 1.65rem; }
         @media print {
             .no-print { display: none !important; }
             body { background: #ffffff !important; }
@@ -33,7 +65,16 @@
                 <span class="bg-amber-400 text-sky-950 font-extrabold px-3 py-1 rounded-full text-sm uppercase tracking-wider shadow">
                     🦀 Панель вчителя
                 </span>
-                <span class="font-bold text-sky-100 hidden sm:inline">6 клас • «Множення і ділення дробів»</span>
+                <div id="teacherTabsBar" class="hidden flex items-center gap-1.5">
+                    <button id="tabBroadcastBtn" onclick="switchTeacherTab('broadcast')"
+                        class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-400 text-sky-950 shadow transition">
+                        📺 Трансляція завдань
+                    </button>
+                    <button id="tabJournalBtn" onclick="switchTeacherTab('journal')"
+                        class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-800 hover:bg-sky-700 text-sky-100 transition">
+                        📊 Журнал робіт <span id="tabJournalCount" class="ml-1 bg-sky-950/60 text-amber-300 px-1.5 py-0.5 rounded-full text-[11px]">0</span>
+                    </button>
+                </div>
             </div>
             <div class="flex items-center gap-2">
                 <span id="connectionStatusBadge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-700 text-slate-200">
@@ -52,7 +93,7 @@
             <div class="bg-sky-900 text-white p-6 text-center">
                 <div class="text-4xl mb-2">🔐👨‍🏫</div>
                 <h1 class="text-xl font-black">Вхід у панель вчителя</h1>
-                <p class="text-sky-200 text-xs mt-1">Для доступу до результатів, фото зошитів та журналу активності введіть PIN-код</p>
+                <p class="text-sky-200 text-xs mt-1">Для доступу до трансляції завдань, результатів та фото зошитів введіть PIN-код</p>
             </div>
             <form onsubmit="unlockTeacherPanel(event)" class="p-6 space-y-4">
                 <div>
@@ -76,104 +117,246 @@
     <!-- MAIN TEACHER DASHBOARD -->
     <main id="teacherMain" class="max-w-6xl mx-auto px-4 mt-6 hidden">
 
-        <!-- Summary Stats Cards -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-            <div class="bg-white rounded-2xl p-4 shadow border-2 border-sky-200">
-                <p class="text-xs font-extrabold uppercase text-slate-500">Здано робіт</p>
-                <p id="statTotalCount" class="text-3xl font-black text-sky-900 mt-1">0</p>
-            </div>
-            <div class="bg-white rounded-2xl p-4 shadow border-2 border-emerald-200">
-                <p class="text-xs font-extrabold uppercase text-slate-500">Середній бал</p>
-                <p id="statAvgGrade" class="text-3xl font-black text-emerald-700 mt-1">—</p>
-            </div>
-            <div class="bg-white rounded-2xl p-4 shadow border-2 border-emerald-200">
-                <p class="text-xs font-extrabold uppercase text-slate-500">Без порушень</p>
-                <p id="statCleanCount" class="text-3xl font-black text-emerald-600 mt-1">0</p>
-            </div>
-            <div class="bg-white rounded-2xl p-4 shadow border-2 border-red-200">
-                <p class="text-xs font-extrabold uppercase text-slate-500">З порушеннями</p>
-                <p id="statFlaggedCount" class="text-3xl font-black text-red-600 mt-1">0</p>
-            </div>
-        </div>
-
-        <div class="bg-white rounded-3xl shadow-xl border-2 border-sky-200 overflow-hidden mb-6">
-            <div class="bg-sky-900 text-white px-6 py-5 flex flex-wrap justify-between items-center gap-4">
-                <div>
-                    <span class="text-amber-400 text-xs font-extrabold uppercase tracking-widest">Моніторинг класу наживо</span>
-                    <h2 class="text-2xl font-black mt-0.5">Здані роботи, фото зошитів та античіт-звіт</h2>
+        <!-- ==================== TAB 1: ZOOM BROADCAST VIEW (DEFAULT) ==================== -->
+        <section id="broadcastView" class="broadcast-size-md space-y-5">
+            <!-- Broadcast Controls Bar -->
+            <div class="bg-white rounded-2xl shadow-md border-2 border-sky-200 p-4 flex flex-wrap items-center justify-between gap-3 no-print">
+                <div class="flex flex-wrap items-center gap-1.5" id="broadcastTaskFilters">
+                    <button onclick="setBroadcastTask('all')" data-bt="all" class="bt-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-sky-700 text-white">Усі</button>
+                    <button onclick="setBroadcastTask('1')" data-bt="1" class="bt-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-200 text-slate-800 hover:bg-slate-300">№1</button>
+                    <button onclick="setBroadcastTask('2')" data-bt="2" class="bt-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-200 text-slate-800 hover:bg-slate-300">№2</button>
+                    <button onclick="setBroadcastTask('3')" data-bt="3" class="bt-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-200 text-slate-800 hover:bg-slate-300">№3</button>
+                    <button onclick="setBroadcastTask('4')" data-bt="4" class="bt-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-200 text-slate-800 hover:bg-slate-300">№4</button>
+                    <button onclick="setBroadcastTask('5')" data-bt="5" class="bt-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-200 text-slate-800 hover:bg-slate-300">№5</button>
+                    <button onclick="setBroadcastTask('bonus')" data-bt="bonus" class="bt-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-200 text-amber-950 hover:bg-amber-300">🦀 Бонус</button>
                 </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button id="refreshDriveBtn" onclick="fetchDriveSubmissions()" class="hidden bg-amber-400 hover:bg-amber-300 text-sky-950 font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2 shadow">
-                        <i class="fa-solid fa-rotate"></i> Оновити
-                    </button>
-                    <a id="openDriveFolderLink" href="#" target="_blank" rel="noopener" class="hidden bg-sky-700 hover:bg-sky-600 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2 shadow">
-                        <i class="fa-brands fa-google-drive"></i> Папка Drive
-                    </a>
-                    <a id="openSheetLink" href="#" target="_blank" rel="noopener" class="hidden bg-sky-700 hover:bg-sky-600 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2 shadow">
-                        <i class="fa-solid fa-table"></i> Таблиця
-                    </a>
-                    <label class="cursor-pointer bg-sky-700 hover:bg-sky-600 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2 shadow">
-                        <i class="fa-solid fa-file-import"></i> Імпорт .json
-                        <input type="file" accept=".json,application/json" multiple class="hidden" onchange="importJsonSubmissions(event)">
-                    </label>
-                    <button onclick="exportTeacherCSV()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2 shadow">
-                        <i class="fa-solid fa-file-csv"></i> Відомість (CSV)
-                    </button>
-                </div>
-            </div>
 
-            <!-- Answer Key Reference Bar -->
-            <div class="bg-amber-50 border-b border-amber-200 px-6 py-3 text-xs text-amber-950 flex flex-wrap items-center gap-x-4 gap-y-1">
-                <strong class="uppercase tracking-wider text-amber-800"><i class="fa-solid fa-key mr-1"></i> Ключ відповідей:</strong>
-                <span><strong>1а)</strong> 2/9</span>
-                <span><strong>1б)</strong> 10</span>
-                <span><strong>1в)</strong> 4 1/2 (4,5)</span>
-                <span><strong>1г)</strong> 2/3</span>
-                <span><strong>1д)</strong> 3</span>
-                <span><strong>1е)</strong> 3/23</span>
-                <span><strong>2)</strong> 16</span>
-                <span><strong>3)</strong> 44</span>
-                <span><strong>4)</strong> 1</span>
-                <span><strong>5)</strong> 90</span>
-                <span><strong>Бонус m:</strong> 50</span>
-            </div>
-
-            <!-- Filter Bar -->
-            <div class="px-6 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-2">
-                    <button id="filterAllBtn" onclick="setFilter('all')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-sky-700 text-white">
-                        Всі роботи
+                    <div class="inline-flex rounded-xl border border-slate-300 overflow-hidden bg-slate-100">
+                        <button onclick="setBroadcastSize('sm')" class="px-3 py-1.5 text-xs font-extrabold hover:bg-sky-100" title="Менший шрифт">A-</button>
+                        <button onclick="setBroadcastSize('md')" class="px-3 py-1.5 text-xs font-extrabold bg-sky-700 text-white" id="bSizeMdBtn" title="Звичайний шрифт">A</button>
+                        <button onclick="setBroadcastSize('lg')" class="px-3 py-1.5 text-xs font-extrabold hover:bg-sky-100" title="Великий шрифт для Zoom">A+</button>
+                    </div>
+                    <button onclick="toggleTeacherFullscreen()" class="bg-sky-900 hover:bg-sky-800 text-white px-3.5 py-1.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5 shadow">
+                        <i class="fa-solid fa-expand"></i>
+                        <span>На весь екран</span>
                     </button>
-                    <button id="filterFlaggedBtn" onclick="setFilter('flagged')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-200 text-slate-700 hover:bg-slate-300">
-                        Лише з перемиканням вкладок / виходом з екрана
+                </div>
+            </div>
+
+            <!-- Broadcast Header -->
+            <div class="bg-gradient-to-r from-sky-700 via-sky-600 to-cyan-600 text-white rounded-3xl p-6 shadow-xl flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <p class="text-amber-300 font-extrabold text-xs uppercase tracking-widest">Математика • 6 клас • Контрольна робота</p>
+                    <h1 class="text-xl sm:text-3xl font-black mt-1">«Відношення, пропорції, масштаб та поділ у відношенні»</h1>
+                </div>
+                <div class="bg-sky-950/50 border border-sky-300/40 px-4 py-2 rounded-2xl text-sm font-bold">
+                    🦀 Краб Гоша • Максимум <strong class="text-amber-300">12 балів</strong> (+2 бонус)
+                </div>
+            </div>
+
+            <!-- Broadcast Task Cards (Clean - NO answers, NO student names) -->
+            <div class="space-y-4">
+                <div class="broadcast-card bg-white rounded-3xl shadow-md border-2 border-sky-200 overflow-hidden" data-task="1">
+                    <div class="bg-sky-100/80 px-6 py-3 flex justify-between items-center border-b border-sky-200">
+                        <h2 class="font-extrabold text-sky-950 text-lg sm:text-xl flex items-center gap-2">
+                            <span class="bg-amber-400 text-sky-950 w-8 h-8 rounded-xl inline-flex items-center justify-center font-black">1</span>
+                            Відношення
+                        </h2>
+                        <span class="bg-sky-700 text-white text-xs font-bold px-3 py-1 rounded-full">2 бали (по 1 б.)</span>
+                    </div>
+                    <div class="p-6 space-y-3 b-text font-semibold text-slate-900">
+                        <p><strong class="text-amber-700">а)</strong> Спростіть (скоротіть) відношення <strong>24 : 36</strong> до найпростішого вигляду.</p>
+                        <p><strong class="text-amber-700">б)</strong> Знайдіть відношення <strong>1,5 м</strong> до <strong>30 см</strong> (у скільки разів перша величина більша за другу?).</p>
+                    </div>
+                </div>
+
+                <div class="broadcast-card bg-white rounded-3xl shadow-md border-2 border-sky-200 overflow-hidden" data-task="2">
+                    <div class="bg-sky-100/80 px-6 py-3 flex justify-between items-center border-b border-sky-200">
+                        <h2 class="font-extrabold text-sky-950 text-lg sm:text-xl flex items-center gap-2">
+                            <span class="bg-amber-400 text-sky-950 w-8 h-8 rounded-xl inline-flex items-center justify-center font-black">2</span>
+                            Розв'яжіть пропорції (знайдіть <em>x</em>):
+                        </h2>
+                        <span class="bg-sky-700 text-white text-xs font-bold px-3 py-1 rounded-full">2 бали (по 1 б.)</span>
+                    </div>
+                    <div class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 b-text font-bold text-slate-900">
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <span class="text-amber-700 mr-2">а)</span>
+                            <span class="math-box"><em>x</em>&nbsp;:&nbsp;6&nbsp;=&nbsp;15&nbsp;:&nbsp;18</span>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <span class="text-amber-700 mr-2">б)</span>
+                            <span class="math-box">
+                                <span class="frac"><span class="num">12</span><span class="den"><em>x</em></span></span>
+                                <span class="mx-2">=</span>
+                                <span class="frac"><span class="num">4</span><span class="den">7</span></span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="broadcast-card bg-white rounded-3xl shadow-md border-2 border-sky-200 overflow-hidden" data-task="3">
+                    <div class="bg-sky-100/80 px-6 py-3 flex justify-between items-center border-b border-sky-200">
+                        <h2 class="font-extrabold text-sky-950 text-lg sm:text-xl flex items-center gap-2">
+                            <span class="bg-amber-400 text-sky-950 w-8 h-8 rounded-xl inline-flex items-center justify-center font-black">3</span>
+                            Пряма пропорційна залежність
+                        </h2>
+                        <span class="bg-sky-700 text-white text-xs font-bold px-3 py-1 rounded-full">2 бали</span>
+                    </div>
+                    <div class="p-6 b-text font-semibold text-slate-900 leading-relaxed">
+                        За <strong>4 години</strong> автомобіль проїхав <strong>260 км</strong>. Скільки кілометрів він проїде за <strong>7 годин</strong>, рухаючись із тією самою швидкістю?
+                    </div>
+                </div>
+
+                <div class="broadcast-card bg-white rounded-3xl shadow-md border-2 border-sky-200 overflow-hidden" data-task="4">
+                    <div class="bg-sky-100/80 px-6 py-3 flex justify-between items-center border-b border-sky-200">
+                        <h2 class="font-extrabold text-sky-950 text-lg sm:text-xl flex items-center gap-2">
+                            <span class="bg-amber-400 text-sky-950 w-8 h-8 rounded-xl inline-flex items-center justify-center font-black">4</span>
+                            Масштаб на карті
+                        </h2>
+                        <span class="bg-sky-700 text-white text-xs font-bold px-3 py-1 rounded-full">3 бали (по 1,5 б.)</span>
+                    </div>
+                    <div class="p-6 space-y-3 b-text font-semibold text-slate-900">
+                        <p><strong class="text-amber-700">а)</strong> Відстань між двома містами на карті з масштабом <strong>1 : 2 000 000</strong> дорівнює <strong>4,5 см</strong>. Знайдіть реальну відстань у кілометрах.</p>
+                        <p><strong class="text-amber-700">б)</strong> Реальна відстань між селами становить <strong>120 км</strong>. Якою буде відстань на карті з масштабом <strong>1 : 3 000 000</strong> (у сантиметрах)?</p>
+                    </div>
+                </div>
+
+                <div class="broadcast-card bg-white rounded-3xl shadow-md border-2 border-sky-200 overflow-hidden" data-task="5">
+                    <div class="bg-sky-100/80 px-6 py-3 flex justify-between items-center border-b border-sky-200">
+                        <h2 class="font-extrabold text-sky-950 text-lg sm:text-xl flex items-center gap-2">
+                            <span class="bg-amber-400 text-sky-950 w-8 h-8 rounded-xl inline-flex items-center justify-center font-black">5</span>
+                            Поділ числа у даному відношенні
+                        </h2>
+                        <span class="bg-sky-700 text-white text-xs font-bold px-3 py-1 rounded-full">3 бали</span>
+                    </div>
+                    <div class="p-6 b-text font-semibold text-slate-900 leading-relaxed">
+                        Поділіть число <strong>144</strong> у відношенні <strong>3 : 4 : 5</strong>. Запишіть три отримані числа у порядку зростання.
+                    </div>
+                </div>
+
+                <div class="broadcast-card bg-gradient-to-r from-amber-50 via-yellow-50 to-amber-100/70 rounded-3xl shadow-md border-2 border-dashed border-amber-500 overflow-hidden" data-task="bonus">
+                    <div class="bg-amber-400/90 px-6 py-3 flex justify-between items-center">
+                        <h2 class="font-extrabold text-sky-950 text-lg sm:text-xl flex items-center gap-2">
+                            <span class="text-2xl">🦀</span>
+                            Супер-клешня від краба Гоші (додаткове завдання)
+                        </h2>
+                        <span class="bg-sky-950 text-amber-300 text-xs font-extrabold px-3 py-1 rounded-full">+2 бонусні бали</span>
+                    </div>
+                    <div class="p-6 b-text font-bold text-slate-900 leading-relaxed">
+                        Периметр трикутника дорівнює <strong>84 см</strong>, а довжини його сторін відносяться як <strong>3 : 5 : 6</strong>. Знайдіть довжину найбільшої сторони трикутника.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: JOURNAL & SUBMISSIONS VIEW ==================== -->
+        <section id="journalView" class="hidden">
+            <!-- Summary Stats Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <div class="bg-white rounded-2xl p-4 shadow border-2 border-sky-200">
+                    <p class="text-xs font-extrabold uppercase text-slate-500">Здано робіт</p>
+                    <p id="statTotalCount" class="text-3xl font-black text-sky-900 mt-1">0</p>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow border-2 border-emerald-200">
+                    <p class="text-xs font-extrabold uppercase text-slate-500">Середній бал</p>
+                    <p id="statAvgGrade" class="text-3xl font-black text-emerald-700 mt-1">—</p>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow border-2 border-emerald-200">
+                    <p class="text-xs font-extrabold uppercase text-slate-500">Без тривалих виходів</p>
+                    <p id="statCleanCount" class="text-3xl font-black text-emerald-600 mt-1">0</p>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow border-2 border-red-200">
+                    <p class="text-xs font-extrabold uppercase text-slate-500">Тривалі виходи (&gt;8 с)</p>
+                    <p id="statFlaggedCount" class="text-3xl font-black text-red-600 mt-1">0</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-xl border-2 border-sky-200 overflow-hidden mb-6">
+                <div class="bg-sky-900 text-white px-6 py-5 flex flex-wrap justify-between items-center gap-4">
+                    <div>
+                        <span class="text-amber-400 text-xs font-extrabold uppercase tracking-widest">Моніторинг класу наживо</span>
+                        <h2 class="text-2xl font-black mt-0.5">Здані роботи, фото зошитів та античіт-звіт</h2>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button id="refreshDriveBtn" onclick="fetchDriveSubmissions()" class="hidden bg-amber-400 hover:bg-amber-300 text-sky-950 font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2 shadow">
+                            <i class="fa-solid fa-rotate"></i> Оновити
+                        </button>
+                        <a id="openDriveFolderLink" href="#" target="_blank" rel="noopener" class="hidden bg-sky-700 hover:bg-sky-600 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2 shadow">
+                            <i class="fa-brands fa-google-drive"></i> Папка Drive
+                        </a>
+                        <a id="openSheetLink" href="#" target="_blank" rel="noopener" class="hidden bg-sky-700 hover:bg-sky-600 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2 shadow">
+                            <i class="fa-solid fa-table"></i> Таблиця
+                        </a>
+                        <label class="cursor-pointer bg-sky-700 hover:bg-sky-600 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2 shadow">
+                            <i class="fa-solid fa-file-import"></i> Імпорт .json
+                            <input type="file" accept=".json,application/json" multiple class="hidden" onchange="importJsonSubmissions(event)">
+                        </label>
+                        <button onclick="exportTeacherCSV()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2 shadow">
+                            <i class="fa-solid fa-file-csv"></i> Відомість (CSV)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hidden-by-default Answer Key Bar (safe for Zoom) -->
+                <div class="bg-amber-50 border-b border-amber-200 px-6 py-3 text-xs text-amber-950 flex flex-wrap items-center justify-between gap-2">
+                    <div id="answerKeyContent" class="hidden flex flex-wrap items-center gap-x-4 gap-y-1">
+                        <strong class="uppercase tracking-wider text-amber-800"><i class="fa-solid fa-key mr-1"></i> Ключ відповідей:</strong>
+                        <span><strong>1а)</strong> 2 : 3</span>
+                        <span><strong>1б)</strong> 5</span>
+                        <span><strong>2а)</strong> 5</span>
+                        <span><strong>2б)</strong> 21</span>
+                        <span><strong>3)</strong> 455 км</span>
+                        <span><strong>4а)</strong> 90 км</span>
+                        <span><strong>4б)</strong> 4 см</span>
+                        <span><strong>5)</strong> 36, 48, 60</span>
+                        <span><strong>Бонус:</strong> 36 см</span>
+                    </div>
+                    <span id="answerKeyHiddenNotice" class="font-bold text-amber-900">
+                        <i class="fa-solid fa-eye-slash mr-1"></i> Ключ відповідей приховано (безпечно для демонстрації екрана в Zoom).
+                    </span>
+                    <button id="toggleAnswerKeyBtn" onclick="toggleAnswerKey()" class="bg-amber-400 hover:bg-amber-500 text-sky-950 font-extrabold px-3 py-1.5 rounded-xl text-xs shadow-sm">
+                        <i class="fa-solid fa-eye mr-1"></i> Показати ключ відповідей
                     </button>
                 </div>
-                <button onclick="togglePinGenerator()" class="text-xs font-bold text-sky-700 hover:text-sky-900 underline">
-                    <i class="fa-solid fa-key mr-1"></i> Змінити PIN-код вчителя
-                </button>
-            </div>
 
-            <!-- PIN Hash Helper Drawer -->
-            <div id="pinGenDrawer" class="hidden px-6 py-4 bg-sky-50 border-b border-sky-200 text-xs">
-                <div class="flex flex-wrap items-center gap-2">
-                    <span class="font-bold text-sky-950">Введіть новий PIN:</span>
-                    <input type="text" id="newPinPlain" placeholder="напр. 7491" class="px-3 py-1.5 rounded-lg border border-sky-300 font-bold">
-                    <button onclick="generatePinHashUi()" class="bg-sky-700 text-white px-3 py-1.5 rounded-lg font-bold">Отримати хеш</button>
-                    <span id="newPinHashOut" class="font-mono font-bold text-emerald-800"></span>
-                </div>
-                <p class="text-slate-600 mt-1.5">Скопіюйте отриманий хеш і вставте у <code>TEACHER_PIN_HASH</code> у файлі <code>firebase-config.js</code>.</p>
-            </div>
-
-            <div class="p-6">
-                <div id="teacherEmptyState" class="text-center py-12 text-slate-500">
-                    <div class="text-5xl mb-3">🦀⏳</div>
-                    <p class="font-bold text-lg text-slate-700">Поки що немає зданих робіт</p>
-                    <p class="text-sm mt-1">Коли учні надішлють роботи через <code>index.html</code> (або ви імпортуєте <code>.json</code> файли), результати, фото зошитів та статистика перемикань з'являться тут.</p>
+                <!-- Filter Bar -->
+                <div class="px-6 py-3 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <button id="filterAllBtn" onclick="setFilter('all')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-sky-700 text-white">
+                            Всі роботи
+                        </button>
+                        <button id="filterFlaggedBtn" onclick="setFilter('flagged')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-200 text-slate-700 hover:bg-slate-300">
+                            Лише з тривалими виходами (&gt;8 с)
+                        </button>
+                    </div>
+                    <button onclick="togglePinGenerator()" class="text-xs font-bold text-sky-700 hover:text-sky-900 underline">
+                        <i class="fa-solid fa-key mr-1"></i> Змінити PIN-код вчителя
+                    </button>
                 </div>
 
-                <div id="teacherSubmissionsList" class="space-y-4"></div>
+                <!-- PIN Hash Helper Drawer -->
+                <div id="pinGenDrawer" class="hidden px-6 py-4 bg-sky-50 border-b border-sky-200 text-xs">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="font-bold text-sky-950">Введіть новий PIN:</span>
+                        <input type="text" id="newPinPlain" placeholder="напр. 7491" class="px-3 py-1.5 rounded-lg border border-sky-300 font-bold">
+                        <button onclick="generatePinHashUi()" class="bg-sky-700 text-white px-3 py-1.5 rounded-lg font-bold">Отримати хеш</button>
+                        <span id="newPinHashOut" class="font-mono font-bold text-emerald-800"></span>
+                    </div>
+                    <p class="text-slate-600 mt-1.5">Скопіюйте отриманий хеш і вставте у <code>TEACHER_PIN_HASH</code> у файлі <code>firebase-config.js</code> та в <code>google-apps-script.gs</code>.</p>
+                </div>
+
+                <div class="p-6">
+                    <div id="teacherEmptyState" class="text-center py-12 text-slate-500">
+                        <div class="text-5xl mb-3">🦀⏳</div>
+                        <p class="font-bold text-lg text-slate-700">Поки що немає зданих робіт</p>
+                        <p class="text-sm mt-1">Коли учні надішлють роботи через <code>index.html</code> (або ви імпортуєте <code>.json</code> файли), результати, фото зошитів та статистика активності з'являться тут.</p>
+                    </div>
+
+                    <div id="teacherSubmissionsList" class="space-y-4"></div>
+                </div>
             </div>
-        </div>
+        </section>
     </main>
 
     <!-- PHOTO LIGHTBOX MODAL -->
@@ -203,7 +386,7 @@
         import { getFirestore, collection, onSnapshot, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const cfg = window.GOSHA_CONFIG || {};
-        const TEST_ID = cfg.TEST_ID || 'gosha-math6-droby-v1';
+        const TEST_ID = cfg.TEST_ID || 'gosha-math6-proportsii-v1';
         const STORAGE_LOCAL_SUBS_KEY = `gosha_local_submissions_${TEST_ID}`;
         const TEACHER_SESSION_KEY = `gosha_teacher_unlocked_${TEST_ID}`;
         const HASH_SALT = 'gosha6_2026_';
@@ -241,6 +424,78 @@
                 .replace(/'/g, '&#39;');
         }
 
+        // --- Tabs & Broadcast Controls ---
+        window.switchTeacherTab = function(tab) {
+            const bView = document.getElementById('broadcastView');
+            const jView = document.getElementById('journalView');
+            const bBtn = document.getElementById('tabBroadcastBtn');
+            const jBtn = document.getElementById('tabJournalBtn');
+
+            if (tab === 'broadcast') {
+                bView.classList.remove('hidden');
+                jView.classList.add('hidden');
+                bBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-400 text-sky-950 shadow transition';
+                jBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-800 hover:bg-sky-700 text-sky-100 transition';
+            } else {
+                bView.classList.add('hidden');
+                jView.classList.remove('hidden');
+                jBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-400 text-sky-950 shadow transition';
+                bBtn.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-800 hover:bg-sky-700 text-sky-100 transition';
+                renderTeacherDashboard();
+            }
+        };
+
+        window.setBroadcastSize = function(size) {
+            const el = document.getElementById('broadcastView');
+            el.classList.remove('broadcast-size-sm', 'broadcast-size-md', 'broadcast-size-lg');
+            el.classList.add(`broadcast-size-${size}`);
+        };
+
+        window.setBroadcastTask = function(taskKey) {
+            document.querySelectorAll('.broadcast-card').forEach(card => {
+                if (taskKey === 'all' || card.dataset.task === taskKey) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+            document.querySelectorAll('.bt-btn').forEach(btn => {
+                const active = btn.dataset.bt === taskKey;
+                btn.className = active
+                    ? 'bt-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-sky-700 text-white'
+                    : 'bt-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-200 text-slate-800 hover:bg-slate-300';
+            });
+        };
+
+        window.toggleTeacherFullscreen = async function() {
+            try {
+                if (document.fullscreenElement || document.webkitFullscreenElement) {
+                    if (document.exitFullscreen) await document.exitFullscreen();
+                    else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
+                } else {
+                    const el = document.documentElement;
+                    if (el.requestFullscreen) await el.requestFullscreen();
+                    else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
+                }
+            } catch (e) { /* ignore */ }
+        };
+
+        window.toggleAnswerKey = function() {
+            const content = document.getElementById('answerKeyContent');
+            const notice = document.getElementById('answerKeyHiddenNotice');
+            const btn = document.getElementById('toggleAnswerKeyBtn');
+            const isHidden = content.classList.contains('hidden');
+            if (isHidden) {
+                content.classList.remove('hidden');
+                notice.classList.add('hidden');
+                btn.innerHTML = '<i class="fa-solid fa-eye-slash mr-1"></i> Приховати ключ';
+            } else {
+                content.classList.add('hidden');
+                notice.classList.remove('hidden');
+                btn.innerHTML = '<i class="fa-solid fa-eye mr-1"></i> Показати ключ відповідей';
+            }
+        };
+
         // --- Teacher PIN Auth ---
         window.unlockTeacherPanel = function(e) {
             if (e) e.preventDefault();
@@ -259,13 +514,17 @@
             document.getElementById('pinErrorMsg').classList.add('hidden');
             document.getElementById('teacherPinOverlay').classList.remove('hidden');
             document.getElementById('teacherMain').classList.add('hidden');
+            document.getElementById('teacherTabsBar').classList.add('hidden');
             document.getElementById('lockTeacherBtn').classList.add('hidden');
         };
 
         function showUnlockedUI() {
             document.getElementById('teacherPinOverlay').classList.add('hidden');
             document.getElementById('teacherMain').classList.remove('hidden');
+            document.getElementById('teacherTabsBar').classList.remove('hidden');
             document.getElementById('lockTeacherBtn').classList.remove('hidden');
+            // Open Broadcast tab by default (safe for Zoom screen share!)
+            window.switchTeacherTab('broadcast');
             loadLocalSubmissions();
             renderTeacherDashboard();
         }
@@ -284,7 +543,7 @@
             document.getElementById('newPinHashOut').textContent = `TEACHER_PIN_HASH: "${window.hashTeacherPin(val)}"`;
         };
 
-        // --- Data Sources (Firebase + localStorage + JSON import) ---
+        // --- Data Sources (Google Drive Apps Script + Firebase + localStorage + JSON import) ---
         function loadLocalSubmissions() {
             try {
                 localSubmissions = JSON.parse(localStorage.getItem(STORAGE_LOCAL_SUBS_KEY) || '[]');
@@ -445,7 +704,7 @@
                 try {
                     await deleteDoc(doc(db, 'artifacts', TEST_ID, 'public', 'data', 'test_submissions', id));
                 } catch (e) {
-                    alert('Не вдалося видалити з Firebase (перевірте правила доступу).');
+                    alert('Не вдалося видалити з Firebase.');
                 }
             }
             localSubmissions = localSubmissions.filter(s => !(s.timestampMs === timestampMs && s.studentName === studentName));
@@ -470,13 +729,12 @@
 
         function getAntiCheatMetrics(sub) {
             const ac = sub.antiCheat || {};
-            const tabs = ac.tabSwitchCount || 0;
-            const focus = ac.focusLossCount || 0;
-            const fsExits = ac.fullscreenExitCount || 0;
+            const suspicious = ac.suspiciousCount || 0;
+            const zoomPauses = ac.zoomPauseCount || 0;
+            const briefSwitches = ac.briefSwitchCount || 0;
             const awaySec = ac.totalAwaySeconds || 0;
             const reloaded = Boolean(ac.wasReloaded);
-            const totalViolations = tabs + focus + fsExits;
-            return { tabs, focus, fsExits, awaySec, reloaded, totalViolations, events: ac.events || [], startedAt: ac.startedAt || '' };
+            return { suspicious, zoomPauses, briefSwitches, awaySec, reloaded, events: ac.events || [], startedAt: ac.startedAt || '' };
         }
 
         window.toggleEventLog = function(idx) {
@@ -489,12 +747,13 @@
             const emptyState = document.getElementById('teacherEmptyState');
             const listEl = document.getElementById('teacherSubmissionsList');
 
-            // Update Stats
+            document.getElementById('tabJournalCount').textContent = all.length;
             document.getElementById('statTotalCount').textContent = all.length;
+
             if (all.length > 0) {
                 const avg = all.reduce((s, x) => s + (Number(x.finalGrade12) || 0), 0) / all.length;
                 document.getElementById('statAvgGrade').textContent = avg.toFixed(1);
-                const flagged = all.filter(s => getAntiCheatMetrics(s).totalViolations > 0 || getAntiCheatMetrics(s).reloaded).length;
+                const flagged = all.filter(s => getAntiCheatMetrics(s).suspicious > 0).length;
                 document.getElementById('statFlaggedCount').textContent = flagged;
                 document.getElementById('statCleanCount').textContent = all.length - flagged;
             } else {
@@ -504,7 +763,7 @@
             }
 
             const filtered = currentFilter === 'flagged'
-                ? all.filter(s => getAntiCheatMetrics(s).totalViolations > 0 || getAntiCheatMetrics(s).reloaded)
+                ? all.filter(s => getAntiCheatMetrics(s).suspicious > 0)
                 : all;
 
             if (filtered.length === 0) {
@@ -517,13 +776,13 @@
             listEl.innerHTML = filtered.map((sub, idx) => {
                 const r = sub.results || {};
                 const ac = getAntiCheatMetrics(sub);
-                const qKeys = ['q1a', 'q1b', 'q1v', 'q1g', 'q1d', 'q1e', 'q2', 'q3', 'q4', 'q5', 'bonus'];
+                const qKeys = ['q1a', 'q1b', 'q2a', 'q2b', 'q3', 'q4a', 'q4b', 'q5', 'bonus'];
                 const badgesHtml = qKeys.map(k => {
                     const item = r[k];
                     if (!item) return '';
                     const bg = item.status === 'correct' ? 'bg-emerald-100 text-emerald-800 border-emerald-300'
                              : (item.status === 'partial' ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-red-100 text-red-800 border-red-300');
-                    const shortName = k === 'bonus' ? '🦀m' : k.replace('q', '');
+                    const shortName = k === 'bonus' ? '🦀Б' : k.replace('q', '');
                     return `<span class="px-2 py-1 rounded-lg border text-xs font-bold ${bg}" title="${escapeHtml(item.label)}: ${escapeHtml(item.note)}">
                         ${shortName}: <strong>${escapeHtml(item.userStr)}</strong>
                     </span>`;
@@ -552,17 +811,15 @@
                         </button>
                     `).join('');
 
-                const hasIssues = ac.totalViolations > 0 || ac.reloaded;
-                const acBanner = hasIssues
+                const isSuspicious = ac.suspicious > 0;
+                const neutralInfo = `🎙️ Паузи Zoom: <strong>${ac.zoomPauses}</strong> • Короткі (≤8 с): <strong>${ac.briefSwitches}</strong> • Поза тестом: <strong>${ac.awaySec} с</strong>`;
+                const acBanner = isSuspicious
                     ? `<div class="mb-3 p-3 rounded-xl border-2 border-red-300 bg-red-50 text-red-900 text-xs">
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div class="font-extrabold flex flex-wrap items-center gap-x-3 gap-y-1">
-                                <span>🚨 Зафіксовано підозрілу активність:</span>
-                                <span>Перемикань вкладки: <strong>${ac.tabs}</strong></span>
-                                <span>Втрат фокусу: <strong>${ac.focus}</strong></span>
-                                <span>Виходів з повноекрану: <strong>${ac.fsExits}</strong></span>
-                                <span>Поза тестом: <strong>${ac.awaySec} с</strong></span>
-                                ${ac.reloaded ? '<span class="bg-red-200 px-2 py-0.5 rounded">Було перезавантаження F5</span>' : ''}
+                                <span>🚨 Тривалі виходи (&gt;8 с): <strong>${ac.suspicious}</strong></span>
+                                <span class="text-slate-700 font-semibold">${neutralInfo}</span>
+                                ${ac.reloaded ? '<span class="bg-amber-200 text-amber-950 px-2 py-0.5 rounded">F5</span>' : ''}
                             </div>
                             ${ac.events.length ? `<button onclick="toggleEventLog(${idx})" class="underline font-extrabold text-red-700 hover:text-red-900">Журнал (${ac.events.length})</button>` : ''}
                         </div>
@@ -570,18 +827,27 @@
                             ${ac.events.map(ev => `<div>• <strong>${escapeHtml(ev.time)}</strong> — ${escapeHtml(ev.detail)}</div>`).join('')}
                         </div>
                     </div>`
-                    : `<div class="mb-3 p-2.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 text-xs font-extrabold flex items-center justify-between">
-                        <span>✅ Контроль активності: порушень не зафіксовано (повний екран утримувався)</span>
-                        ${ac.startedAt ? `<span class="text-emerald-700 font-semibold">Старт: ${escapeHtml(ac.startedAt)}</span>` : ''}
+                    : `<div class="mb-3 p-2.5 rounded-xl border ${(ac.zoomPauses || ac.briefSwitches) ? 'border-sky-300 bg-sky-50 text-sky-900' : 'border-emerald-300 bg-emerald-50 text-emerald-900'} text-xs">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="font-extrabold flex flex-wrap items-center gap-x-3 gap-y-1">
+                                <span>✅ Порушень немає</span>
+                                <span class="font-semibold">${neutralInfo}</span>
+                            </div>
+                            ${ac.events.length ? `<button onclick="toggleEventLog(${idx})" class="underline font-bold">Журнал (${ac.events.length})</button>` : ''}
+                        </div>
+                        <div id="ac-log-${idx}" class="hidden mt-2 pt-2 border-t border-sky-200 space-y-1 font-mono text-[11px]">
+                            ${ac.events.map(ev => `<div>• <strong>${escapeHtml(ev.time)}</strong> — ${escapeHtml(ev.detail)}</div>`).join('')}
+                        </div>
                     </div>`;
 
                 return `
-                    <div class="p-5 rounded-2xl border-2 ${hasIssues ? 'border-red-300 bg-red-50/20' : 'border-slate-200 bg-slate-50/70'} hover:border-sky-300 transition shadow-sm">
+                    <div class="p-5 rounded-2xl border-2 ${isSuspicious ? 'border-red-300 bg-red-50/20' : 'border-slate-200 bg-slate-50/70'} hover:border-sky-300 transition shadow-sm">
                         <div class="flex flex-wrap justify-between items-start gap-3 mb-3">
                             <div>
                                 <div class="flex flex-wrap items-center gap-2">
                                     <span class="bg-sky-900 text-amber-300 text-xs font-black px-2.5 py-1 rounded-lg">#${filtered.length - idx}</span>
                                     <h3 class="font-black text-lg text-slate-900">${escapeHtml(sub.studentName)}</h3>
+                                    ${sub.deviceType ? `<span class="bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold px-2 py-0.5 rounded-lg">${escapeHtml(sub.deviceType)}</span>` : ''}
                                     <span class="text-xs font-semibold text-slate-500"><i class="fa-regular fa-clock mr-1"></i>${escapeHtml(sub.submittedAt || '')}</span>
                                 </div>
                                 <p class="text-xs text-slate-600 mt-1">
@@ -652,32 +918,31 @@
                 return;
             }
             const headers = [
-                "Учень", "Час здачі", "Оцінка (з 12)", "Основні бали", "Бонус",
-                "Перемикань вкладки", "Втрат фокусу", "Виходів з повноекрану", "Поза тестом (сек)",
-                "1а", "1б", "1в", "1г", "1д", "1е", "Завд.2", "Завд.3", "Завд.4", "Завд.5", "Бонус m"
+                "Учень", "Пристрій", "Час здачі", "Оцінка (з 12)", "Основні бали", "Бонус",
+                "Тривалі виходи (>8 с)", "Паузи Zoom", "Короткі (<=8 с)", "Поза тестом (сек)",
+                "1а", "1б", "2а", "2б", "3", "4а", "4б", "5", "Бонус"
             ];
             const rows = all.map(s => {
                 const r = s.results || {};
                 const ac = getAntiCheatMetrics(s);
                 return [
                     `"${(s.studentName || '').replace(/"/g, '""')}"`,
+                    `"${(s.deviceType || '').replace(/"/g, '""')}"`,
                     s.submittedAt || '',
                     s.finalGrade12,
                     s.baseScore,
                     s.bonusScore,
-                    ac.tabs,
-                    ac.focus,
-                    ac.fsExits,
+                    ac.suspicious,
+                    ac.zoomPauses,
+                    ac.briefSwitches,
                     ac.awaySec,
                     r.q1a?.userStr || '',
                     r.q1b?.userStr || '',
-                    r.q1v?.userStr || '',
-                    r.q1g?.userStr || '',
-                    r.q1d?.userStr || '',
-                    r.q1e?.userStr || '',
-                    r.q2?.userStr || '',
+                    r.q2a?.userStr || '',
+                    r.q2b?.userStr || '',
                     r.q3?.userStr || '',
-                    r.q4?.userStr || '',
+                    r.q4a?.userStr || '',
+                    r.q4b?.userStr || '',
                     r.q5?.userStr || '',
                     r.bonus?.userStr || ''
                 ].join(';');
@@ -688,7 +953,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `kontrolna_6klas_droby_results.csv`;
+            a.download = `kontrolna_6klas_proportsii_results.csv`;
             a.click();
             URL.revokeObjectURL(url);
         };

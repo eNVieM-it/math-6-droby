@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Математика, 6 клас — Контрольна робота з крабом Гошею</title>
+    <title>Математика, 6 клас — Відношення та пропорції (Краб Гоша)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -21,89 +21,49 @@
         /* Mathematical Fractions Styling */
         .math-box {
             font-family: 'Cambria Math', 'Georgia', serif;
-            font-size: 1.35rem;
+            font-size: 1.4rem;
             display: inline-flex;
             align-items: center;
             vertical-align: middle;
             line-height: 1;
-        }
-        .mixed {
-            display: inline-flex;
-            align-items: center;
-            vertical-align: middle;
-        }
-        .whole {
-            font-size: 1.45rem;
-            font-weight: 700;
-            margin-right: 3px;
         }
         .frac {
             display: inline-flex;
             flex-direction: column;
             align-items: center;
             vertical-align: middle;
-            font-size: 1.15rem;
+            font-size: 1.25rem;
             margin: 0 4px;
         }
         .frac .num {
             border-bottom: 2px solid #0f172a;
-            padding: 0 5px 2px 5px;
+            padding: 0 6px 2px 6px;
             display: block;
             text-align: center;
-            min-width: 22px;
+            min-width: 26px;
             font-weight: 700;
         }
         .frac .den {
-            padding: 2px 5px 0 5px;
+            padding: 2px 6px 0 6px;
             display: block;
             text-align: center;
-            min-width: 22px;
+            min-width: 26px;
             font-weight: 700;
         }
 
-        /* Fraction Input Styling */
-        .frac-input-group {
-            display: inline-flex;
-            flex-direction: column;
-            align-items: center;
-            vertical-align: middle;
-            margin: 0 6px;
-        }
-        .frac-input-group input {
-            width: 60px;
-            height: 38px;
+        /* Mobile-friendly inputs (>=46px height, >=18px font to prevent iOS Safari zoom) */
+        .ans-input {
+            min-height: 48px;
+            font-size: 18px;
             text-align: center;
             font-weight: 800;
-            font-size: 1.1rem;
             border: 2px solid #94a3b8;
-            border-radius: 8px;
+            border-radius: 12px;
             background: #ffffff;
             transition: all 0.2s;
+            padding: 0 10px;
         }
-        .frac-input-group input:focus {
-            border-color: #0284c7;
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
-        }
-        .frac-divider {
-            width: 64px;
-            height: 3px;
-            background-color: #0f172a;
-            margin: 4px 0;
-            border-radius: 2px;
-        }
-        .whole-input {
-            width: 58px;
-            height: 46px;
-            text-align: center;
-            font-weight: 800;
-            font-size: 1.25rem;
-            border: 2px solid #94a3b8;
-            border-radius: 10px;
-            background: #ffffff;
-            transition: all 0.2s;
-        }
-        .whole-input:focus {
+        .ans-input:focus {
             border-color: #0284c7;
             outline: none;
             box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.2);
@@ -128,14 +88,12 @@
             animation: shakeAlert 0.45s ease-in-out;
         }
 
-        /* Blurred test when locked */
         .test-locked {
             filter: blur(10px);
             pointer-events: none;
             user-select: none;
         }
 
-        /* Disable text selection on problem statements during active test */
         .no-select-text {
             -webkit-user-select: none;
             user-select: none;
@@ -152,29 +110,48 @@
 
     <!-- Top Navigation Bar (Student Only - No Teacher Access) -->
     <nav class="bg-sky-900 text-white shadow-lg sticky top-0 z-40 no-print border-b-4 border-amber-400">
-        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
-            <div class="flex items-center gap-3">
-                <span class="bg-amber-400 text-sky-950 font-extrabold px-3 py-1 rounded-full text-sm uppercase tracking-wider shadow">
+        <div class="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-2 sm:gap-3">
+                <span class="bg-amber-400 text-sky-950 font-extrabold px-3 py-1 rounded-full text-xs sm:text-sm uppercase tracking-wider shadow">
                     6 Клас • Математика
                 </span>
-                <span class="font-bold text-sky-100 hidden sm:inline">Морський патруль знань з крабом Гошею</span>
+                <span class="font-bold text-sky-100 hidden md:inline text-sm">Краб Гоша • Відношення і пропорції</span>
             </div>
-            <div class="flex items-center gap-2 text-xs font-extrabold">
-                <span id="fsStatusPill" class="px-3 py-1.5 rounded-full bg-slate-700 text-slate-200 flex items-center gap-1.5">
+            <div class="flex flex-wrap items-center gap-2 text-xs font-extrabold">
+                <button id="zoomPauseBtn" type="button" onclick="toggleZoomPause()"
+                    class="px-3 py-1.5 rounded-full bg-sky-600 hover:bg-sky-500 text-white flex items-center gap-1.5 shadow transition">
+                    <span>🎙️ Я в Zoom</span>
+                </button>
+                <button id="optionalFsBtn" type="button" onclick="toggleOptionalFullscreen()"
+                    class="px-3 py-1.5 rounded-full bg-sky-800 hover:bg-sky-700 text-sky-100 hidden sm:flex items-center gap-1.5 transition"
+                    title="Необов'язковий повноекранний режим">
                     <i class="fa-solid fa-expand"></i>
-                    <span>Очікування старту</span>
-                </span>
+                    <span id="optionalFsLabel">На весь екран</span>
+                </button>
                 <span id="cheatStatusPill" class="px-3 py-1.5 rounded-full bg-emerald-600/90 text-white flex items-center gap-1.5">
                     <i class="fa-solid fa-shield-halved"></i>
-                    <span>Порушень: 0</span>
+                    <span>Все гаразд</span>
                 </span>
             </div>
         </div>
     </nav>
 
+    <!-- Zoom Safe Pause Banner -->
+    <div id="zoomPauseBanner" class="hidden sticky top-[58px] z-30 bg-sky-600 text-white border-b-2 border-sky-300 shadow-md no-print">
+        <div class="max-w-5xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold">
+            <div class="flex items-center gap-2">
+                <span class="text-lg">🎙️</span>
+                <span>Безпечна пауза Zoom активна (<strong id="zoomCountdown">45</strong> с). Можеш відповісти вчителю чи відкрити Zoom — це не вважається порушенням.</span>
+            </div>
+            <button type="button" onclick="endZoomPause()" class="bg-white text-sky-900 hover:bg-sky-100 px-3 py-1 rounded-xl font-extrabold text-xs">
+                Повернувся до тесту
+            </button>
+        </div>
+    </div>
+
     <!-- Custom Toast / Alert Box -->
-    <div id="goshaToast" class="fixed top-20 right-4 left-4 sm:left-auto sm:max-w-md z-50 hidden transition-all duration-300 no-print">
-        <div class="bg-amber-50 border-l-8 border-red-500 rounded-2xl shadow-2xl p-4 flex items-start gap-3 ring-2 ring-red-200">
+    <div id="goshaToast" class="fixed top-24 right-4 left-4 sm:left-auto sm:max-w-md z-50 hidden transition-all duration-300 no-print">
+        <div id="goshaToastCard" class="bg-amber-50 border-l-8 border-red-500 rounded-2xl shadow-2xl p-4 flex items-start gap-3 ring-2 ring-red-200">
             <div class="text-3xl">🦀</div>
             <div class="flex-1">
                 <h4 id="goshaToastTitle" class="font-extrabold text-red-800 text-sm uppercase">Стоп-клешня від краба Гоші!</h4>
@@ -184,13 +161,13 @@
         </div>
     </div>
 
-    <!-- ==================== START GATE OVERLAY (FORCED FULLSCREEN ENTRY) ==================== -->
+    <!-- ==================== START GATE OVERLAY ==================== -->
     <div id="startGateOverlay" class="fixed inset-0 z-50 bg-sky-950/90 backdrop-blur-md flex items-center justify-center p-4 no-print overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-xl w-full shadow-2xl border-4 border-amber-400 overflow-hidden my-auto">
             <div class="bg-gradient-to-r from-sky-700 to-cyan-600 text-white p-6 text-center">
                 <div class="text-5xl mb-2 crab-animate inline-block">🦀</div>
                 <h2 class="text-2xl font-black">Контрольна робота з математики</h2>
-                <p class="text-amber-300 font-bold text-sm mt-1">Тема: «Множення і ділення дробів» • 6 клас</p>
+                <p class="text-amber-300 font-bold text-sm mt-1">«Відношення, пропорції, масштаб, поділ у відношенні» • 6 клас</p>
             </div>
 
             <div class="p-6 space-y-5">
@@ -199,107 +176,85 @@
                         <i class="fa-solid fa-user-graduate mr-1"></i> Прізвище та ім'я учня / учениці <span class="text-red-500">*</span>
                     </label>
                     <input type="text" id="gateStudentName" placeholder="Наприклад: Коваленко Максим"
-                        class="w-full px-4 py-3 rounded-xl border-2 border-sky-300 font-bold text-slate-900 focus:border-sky-600 focus:outline-none text-base">
+                        class="w-full min-h-[48px] text-[18px] px-4 py-2.5 rounded-xl border-2 border-sky-300 font-bold text-slate-900 focus:border-sky-600 focus:outline-none">
                 </div>
 
-                <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 space-y-2.5 text-sm text-amber-950">
-                    <h3 class="font-extrabold text-amber-900 uppercase text-xs tracking-wider flex items-center gap-2">
-                        <i class="fa-solid fa-shield-halved text-amber-600 text-base"></i>
-                        Правила проходження роботи:
+                <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-4 space-y-2.5 text-sm text-sky-950">
+                    <h3 class="font-extrabold text-sky-900 uppercase text-xs tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-sky-600 text-base"></i>
+                        Правила проходження роботи (дружні до Zoom):
                     </h3>
                     <ul class="space-y-1.5 font-semibold text-xs sm:text-sm">
                         <li class="flex items-start gap-2">
-                            <i class="fa-solid fa-expand text-sky-600 mt-1"></i>
-                            <span>Робота відкривається у <strong>примусовому повноекранному режимі</strong>.</span>
+                            <span class="mt-0.5">🎙️</span>
+                            <span>Якщо потрібно зайти в <strong>Zoom</strong> (увімкнути мікрофон, написати в чат), натисни кнопку <strong>«Я в Zoom»</strong> угорі — це дає безпечну паузу без штрафів.</span>
                         </li>
                         <li class="flex items-start gap-2">
-                            <i class="fa-solid fa-eye text-red-500 mt-1"></i>
-                            <span><strong>Не перемикайте вкладки</strong>, не згортайте браузер і не виходьте з повного екрана — кожне порушення автоматично записується в журнал з точним часом і передається вчителю.</span>
+                            <i class="fa-solid fa-eye text-amber-600 mt-1"></i>
+                            <span><strong>Тривалі виходи зі сторінки (&gt; 8 с)</strong> без паузи Zoom автоматично фіксуються в журналі для вчителя.</span>
                         </li>
                         <li class="flex items-start gap-2">
                             <i class="fa-solid fa-camera text-emerald-600 mt-1"></i>
-                            <span>Наприкінці потрібно прикріпити <strong>фото зошита</strong> — під час вибору фото захист робить безпечну паузу (це не вважається порушенням).</span>
+                            <span>Усі розв'язки пиши в зошиті, а наприкінці обов'язково прикріпи <strong>1–4 фото зошита</strong> (вибір фото не вважається порушенням).</span>
                         </li>
                     </ul>
                 </div>
 
-                <div id="gateResumeNotice" class="hidden bg-red-50 border-2 border-red-300 rounded-xl p-3 text-xs font-bold text-red-800">
-                    <i class="fa-solid fa-triangle-exclamation mr-1"></i>
+                <div id="gateResumeNotice" class="hidden bg-amber-50 border-2 border-amber-300 rounded-xl p-3 text-xs font-bold text-amber-900">
+                    <i class="fa-solid fa-rotate-right mr-1"></i>
                     Зафіксовано перезавантаження сторінки. Попередній журнал активності збережено.
                 </div>
 
-                <button id="startTestBtn" onclick="enterFullscreenAndStart()"
+                <button id="startTestBtn" onclick="startTest()"
                     class="w-full bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-sky-950 font-black text-lg py-4 px-6 rounded-2xl shadow-xl transition flex items-center justify-center gap-3 border-2 border-amber-300">
-                    <i class="fa-solid fa-expand text-xl"></i>
-                    <span id="startTestBtnLabel">Увімкнути повний екран і почати!</span>
+                    <i class="fa-solid fa-play text-xl"></i>
+                    <span id="startTestBtnLabel">Почати контрольну роботу!</span>
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- ==================== FULLSCREEN LOCK OVERLAY (IF EXITED MID-TEST) ==================== -->
-    <div id="fullscreenLockOverlay" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md hidden items-center justify-center p-4 no-print">
-        <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border-4 border-red-500 overflow-hidden text-center p-6 space-y-4">
-            <div id="fsLockIcon" class="text-5xl">🚨🦀</div>
-            <h2 id="fsLockTitle" class="text-xl font-black text-red-700">Повноекранний режим перервано!</h2>
-            <p id="fsLockMessage" class="text-slate-700 font-semibold text-sm">
-                Ви вийшли з повноекранного режиму під час контрольної роботи. Цю дію зафіксовано у звіті для вчителя.
-            </p>
-            <button onclick="returnToFullscreen()"
-                class="w-full bg-sky-700 hover:bg-sky-800 text-white font-black py-3.5 px-6 rounded-2xl shadow-lg transition flex items-center justify-center gap-2">
-                <i class="fa-solid fa-compress"></i>
-                <span>Повернутися в повноекранний режим</span>
-            </button>
-        </div>
-    </div>
-
     <!-- MAIN CONTAINER -->
-    <main id="studentMainContent" class="max-w-4xl mx-auto px-4 mt-6 test-locked">
+    <main id="studentMainContent" class="max-w-4xl mx-auto px-3 sm:px-4 mt-6 test-locked">
 
         <div id="studentView">
 
             <!-- Header Banner with Crab Gosha -->
             <header class="bg-white rounded-3xl shadow-xl border-2 border-sky-200 overflow-hidden mb-6 relative">
-                <div class="bg-gradient-to-r from-sky-700 via-sky-600 to-cyan-600 px-6 py-4 text-white flex justify-between items-center">
+                <div class="bg-gradient-to-r from-sky-700 via-sky-600 to-cyan-600 px-5 sm:px-6 py-4 text-white flex justify-between items-center gap-3">
                     <div>
-                        <p class="text-amber-300 font-bold text-xs uppercase tracking-widest">Онлайн-контрольна робота</p>
-                        <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold mt-0.5">«МНОЖЕННЯ І ДІЛЕННЯ ДРОБІВ»</h1>
+                        <p class="text-amber-300 font-bold text-xs uppercase tracking-widest">Онлайн-контрольна робота • 6 клас</p>
+                        <h1 class="text-lg sm:text-2xl font-extrabold mt-0.5 leading-snug">«ВІДНОШЕННЯ, ПРОПОРЦІЇ, МАСШТАБ ТА ПОДІЛ У ВІДНОШЕННІ»</h1>
                     </div>
-                    <div class="text-right hidden sm:block">
+                    <div class="text-right hidden sm:block flex-shrink-0">
                         <span class="bg-sky-900/60 border border-sky-400/40 px-3 py-1.5 rounded-xl text-xs font-bold block">
                             Максимум: <strong class="text-amber-300 text-sm">12 балів</strong> (+2 бонус)
                         </span>
                     </div>
                 </div>
 
-                <div class="p-6 flex flex-col md:flex-row items-center gap-6 bg-gradient-to-b from-sky-50/70 to-white">
+                <div class="p-5 sm:p-6 flex flex-col md:flex-row items-center gap-5 bg-gradient-to-b from-sky-50/70 to-white">
                     <!-- Custom Fiddler Crab Gosha SVG -->
-                    <div class="w-40 sm:w-48 flex-shrink-0 crab-animate">
+                    <div class="w-36 sm:w-44 flex-shrink-0 crab-animate">
                         <svg viewBox="0 0 320 210" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-md">
-                            <!-- Right Walking Legs -->
                             <g stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round" fill="#f5c69c">
                                 <path d="M215 95 L255 60 L295 85 L308 135 L290 120 L278 95 L245 85 L220 110 Z"/>
                                 <path d="M225 110 L270 85 L302 125 L298 168 L285 142 L280 125 L255 108 L225 122 Z"/>
                                 <path d="M220 125 L265 115 L285 155 L265 190 L262 162 L248 135 L218 138 Z"/>
                             </g>
-                            <!-- Left Walking Legs -->
                             <g stroke="#1e293b" stroke-width="3.5" stroke-linejoin="round" fill="#f5c69c">
                                 <path d="M85 135 L55 155 L65 190 L50 185 L40 150 L75 125 Z"/>
                                 <path d="M105 140 L80 165 L95 198 L80 192 L65 162 L95 132 Z"/>
                             </g>
-                            <!-- Carapace / Body -->
                             <path d="M115 75 Q175 55 225 80 Q245 110 220 140 Q170 155 120 135 Q95 105 115 75 Z" fill="#64748b" stroke="#1e293b" stroke-width="4"/>
                             <path d="M125 80 Q175 65 215 85 Q200 110 165 115 Q135 110 125 80 Z" fill="#e2b48b" stroke="#1e293b" stroke-width="3"/>
-                            <!-- Tall Eyestalks -->
                             <path d="M150 75 L140 22 Q140 12 148 12 Q155 12 155 22 L160 74 Z" fill="#fef3c7" stroke="#1e293b" stroke-width="3.5"/>
                             <ellipse cx="147" cy="18" rx="6" ry="8" fill="#0f172a"/>
                             <circle cx="145" cy="15" r="2.2" fill="#ffffff"/>
                             <path d="M180 74 L188 18 Q190 8 197 10 Q204 12 201 22 L190 75 Z" fill="#fef3c7" stroke="#1e293b" stroke-width="3.5"/>
                             <ellipse cx="195" cy="16" rx="6" ry="8" fill="#0f172a"/>
                             <circle cx="193" cy="13" r="2.2" fill="#ffffff"/>
-                            <!-- Small Right Claw -->
                             <path d="M205 115 L220 138 L215 168 Q205 160 205 145 L198 165 Q190 150 195 132 Z" fill="#f5c69c" stroke="#1e293b" stroke-width="3.5"/>
-                            <!-- GIANT BRIGHT YELLOW CLAW -->
                             <g>
                                 <path d="M18 115 Q10 80 55 62 Q95 48 125 75 Q148 92 168 102 Q130 112 95 105 Q135 118 165 125 Q130 155 75 155 Q25 150 18 115 Z" fill="#facc15" stroke="#1e293b" stroke-width="4" stroke-linejoin="round"/>
                                 <path d="M82 102 Q125 102 162 102 Q132 118 85 112 Z" fill="#78350f"/>
@@ -322,18 +277,17 @@
                         <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 relative shadow-sm mb-4">
                             <p class="text-amber-950 font-bold text-sm sm:text-base leading-snug">
                                 <i class="fa-solid fa-comment-dots text-amber-500 mr-1"></i>
-                                «Привіт! Я <strong>Краб Гоша</strong> 🦀. Бажаю влучних скорочень і легких обчислень! Усі приклади розв'язуй у зошиті, вписуй відповіді сюди, не перемикай вкладки, а в кінці <strong>обов'язково прикріпи фото свого зошита</strong>!»
+                                «Привіт! Я <strong>Краб Гоша</strong> 🦀. Бажаю точних пропорцій і правильних масштабів! Розв'язуй усе в зошиті, вписуй відповіді сюди, а в кінці <strong>обов'язково прикріпи фото свого зошита</strong>!»
                             </p>
                         </div>
 
-                        <!-- Student Name Field -->
                         <div id="nameInputCard" class="bg-white p-4 rounded-2xl border-2 border-sky-300 shadow-sm">
                             <label for="studentName" class="block text-xs font-extrabold uppercase tracking-wider text-sky-800 mb-1">
                                 <i class="fa-solid fa-user-graduate mr-1"></i> Прізвище та ім'я учня / учениці <span class="text-red-500">*</span>
                             </label>
                             <div class="flex flex-col sm:flex-row gap-2">
                                 <input type="text" id="studentName" placeholder="Наприклад: Коваленко Максим"
-                                    class="flex-1 px-4 py-2.5 rounded-xl border-2 border-slate-300 font-bold text-slate-900 focus:border-sky-600 focus:outline-none text-base">
+                                    class="flex-1 min-h-[48px] text-[18px] px-4 py-2 rounded-xl border-2 border-slate-300 font-bold text-slate-900 focus:border-sky-600 focus:outline-none">
                             </div>
                         </div>
                     </div>
@@ -343,263 +297,200 @@
             <!-- ==================== TASKS LIST ==================== -->
             <div class="space-y-6 no-select-text" id="tasksContainer">
 
-                <!-- ЗАВДАННЯ 1 -->
+                <!-- ЗАВДАННЯ 1 — ВІДНОШЕННЯ (2 бали, по 1 б.) -->
                 <section class="bg-white rounded-3xl shadow-md border-2 border-slate-200 overflow-hidden">
-                    <div class="bg-sky-100/80 border-b border-sky-200 px-6 py-3.5 flex justify-between items-center">
+                    <div class="bg-sky-100/80 border-b border-sky-200 px-5 sm:px-6 py-3.5 flex flex-wrap justify-between items-center gap-2">
                         <h2 class="font-extrabold text-sky-950 text-lg flex items-center gap-2">
-                            <span class="bg-amber-400 text-sky-950 w-8 h-8 rounded-xl inline-flex items-center justify-center font-black shadow-sm">1</span>
-                            Обчисліть (скоротіть дроби, де це можливо):
+                            <span class="bg-amber-400 text-sky-950 w-8 h-8 rounded-xl inline-flex items-center justify-center font-black shadow-sm flex-shrink-0">1</span>
+                            Відношення
                         </h2>
-                        <span class="bg-sky-700 text-white text-xs font-bold px-3 py-1 rounded-full">3 бали (по 0,5 б.)</span>
+                        <span class="bg-sky-700 text-white text-xs font-bold px-3 py-1 rounded-full">2 бали (по 1 б.)</span>
                     </div>
 
-                    <div class="p-6">
-                        <p class="text-xs font-semibold text-slate-500 mb-4 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-                            <i class="fa-solid fa-circle-info text-sky-600 mr-1"></i>
-                            <strong>Підказка:</strong> Записуйте нескоротні дроби у відповідні віконця чисельника і знаменника. У прикладі <strong>в)</strong> можна записати мішане число (цілу і дробову частину) або десятковий дріб.
-                        </p>
-
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-
-                            <!-- 1 а -->
-                            <div id="card-1a" class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 flex items-center justify-between gap-2">
-                                <div class="flex items-center gap-2">
-                                    <span class="font-extrabold text-amber-700 text-lg">а)</span>
-                                    <div class="math-box">
-                                        <span class="frac"><span class="num">8</span><span class="den">15</span></span>
-                                        <span class="mx-1.5 font-bold">×</span>
-                                        <span class="frac"><span class="num">5</span><span class="den">12</span></span>
-                                        <span class="mx-2 font-bold">=</span>
-                                    </div>
-                                </div>
-                                <div class="flex items-center gap-2">
-                                    <div class="frac-input-group">
-                                        <input type="number" id="q1a_num" placeholder="чис." aria-label="Чисельник 1а">
-                                        <div class="frac-divider"></div>
-                                        <input type="number" id="q1a_den" placeholder="знам." aria-label="Знаменник 1а">
-                                    </div>
-                                    <span id="badge-1a" class="hidden text-xl"></span>
-                                </div>
+                    <div class="p-5 sm:p-6 space-y-4">
+                        <!-- 1а -->
+                        <div id="card-1a" class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-start gap-2.5">
+                                <span class="font-extrabold text-amber-700 text-lg">а)</span>
+                                <p class="text-slate-800 text-base sm:text-lg font-semibold leading-relaxed">
+                                    Спростіть (скоротіть) відношення <strong class="font-black text-sky-950">24 : 36</strong> до найпростішого вигляду.
+                                </p>
                             </div>
-
-                            <!-- 1 г -->
-                            <div id="card-1g" class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 flex items-center justify-between gap-2">
-                                <div class="flex items-center gap-2">
-                                    <span class="font-extrabold text-amber-700 text-lg">г)</span>
-                                    <div class="math-box">
-                                        <span class="frac"><span class="num">14</span><span class="den">27</span></span>
-                                        <span class="mx-1.5 font-bold">:</span>
-                                        <span class="frac"><span class="num">7</span><span class="den">9</span></span>
-                                        <span class="mx-2 font-bold">=</span>
-                                    </div>
-                                </div>
-                                <div class="flex items-center gap-2">
-                                    <div class="frac-input-group">
-                                        <input type="number" id="q1g_num" placeholder="чис." aria-label="Чисельник 1г">
-                                        <div class="frac-divider"></div>
-                                        <input type="number" id="q1g_den" placeholder="знам." aria-label="Знаменник 1г">
-                                    </div>
-                                    <span id="badge-1g" class="hidden text-xl"></span>
-                                </div>
+                            <div class="flex items-center gap-2 flex-shrink-0 self-end sm:self-center">
+                                <input type="text" inputmode="numeric" id="q1a_left" placeholder="?" aria-label="Перше число 1а" class="ans-input w-20">
+                                <span class="font-black text-2xl text-slate-800">:</span>
+                                <input type="text" inputmode="numeric" id="q1a_right" placeholder="?" aria-label="Друге число 1а" class="ans-input w-20">
+                                <span id="badge-1a" class="hidden text-xl"></span>
                             </div>
+                        </div>
 
-                            <!-- 1 б -->
-                            <div id="card-1b" class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 flex items-center justify-between gap-2">
-                                <div class="flex items-center gap-2">
-                                    <span class="font-extrabold text-amber-700 text-lg">б)</span>
-                                    <div class="math-box">
-                                        <span class="frac"><span class="num">5</span><span class="den">9</span></span>
-                                        <span class="mx-1.5 font-bold">×</span>
-                                        <span class="whole">18</span>
-                                        <span class="mx-2 font-bold">=</span>
-                                    </div>
-                                </div>
-                                <div class="flex items-center gap-2">
-                                    <input type="text" id="q1b_val" placeholder="?" class="whole-input" aria-label="Відповідь 1б">
-                                    <span id="badge-1b" class="hidden text-xl"></span>
-                                </div>
+                        <!-- 1б -->
+                        <div id="card-1b" class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-start gap-2.5">
+                                <span class="font-extrabold text-amber-700 text-lg">б)</span>
+                                <p class="text-slate-800 text-base sm:text-lg font-semibold leading-relaxed">
+                                    Знайдіть відношення <strong>1,5 м</strong> до <strong>30 см</strong> (у скільки разів перша величина більша за другу?).
+                                </p>
                             </div>
-
-                            <!-- 1 д -->
-                            <div id="card-1d" class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 flex items-center justify-between gap-2">
-                                <div class="flex items-center gap-2">
-                                    <span class="font-extrabold text-amber-700 text-lg">д)</span>
-                                    <div class="math-box">
-                                        <span class="mixed"><span class="whole">5</span><span class="frac"><span class="num">1</span><span class="den">4</span></span></span>
-                                        <span class="mx-1.5 font-bold">:</span>
-                                        <span class="mixed"><span class="whole">1</span><span class="frac"><span class="num">3</span><span class="den">4</span></span></span>
-                                        <span class="mx-2 font-bold">=</span>
-                                    </div>
-                                </div>
-                                <div class="flex items-center gap-2">
-                                    <input type="text" id="q1d_val" placeholder="?" class="whole-input" aria-label="Відповідь 1д">
-                                    <span id="badge-1d" class="hidden text-xl"></span>
-                                </div>
+                            <div class="flex items-center gap-2 flex-shrink-0 self-end sm:self-center">
+                                <span class="text-sm font-bold text-slate-600">Відповідь:</span>
+                                <input type="text" inputmode="decimal" id="q1b_val" placeholder="?" aria-label="Відповідь 1б" class="ans-input w-28">
+                                <span id="badge-1b" class="hidden text-xl"></span>
                             </div>
-
-                            <!-- 1 в -->
-                            <div id="card-1v" class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 flex flex-wrap items-center justify-between gap-2">
-                                <div class="flex items-center gap-2">
-                                    <span class="font-extrabold text-amber-700 text-lg">в)</span>
-                                    <div class="math-box">
-                                        <span class="mixed"><span class="whole">3</span><span class="frac"><span class="num">3</span><span class="den">7</span></span></span>
-                                        <span class="mx-1.5 font-bold">×</span>
-                                        <span class="mixed"><span class="whole">1</span><span class="frac"><span class="num">5</span><span class="den">16</span></span></span>
-                                        <span class="mx-2 font-bold">=</span>
-                                    </div>
-                                </div>
-                                <div class="flex items-center gap-1">
-                                    <input type="text" id="q1v_whole" placeholder="ціла" class="whole-input" title="Ціла частина (або десятковий дріб)">
-                                    <div class="frac-input-group">
-                                        <input type="number" id="q1v_num" placeholder="чис." title="Чисельник (необов'язково, якщо вписано десятковий дріб)">
-                                        <div class="frac-divider"></div>
-                                        <input type="number" id="q1v_den" placeholder="знам." title="Знаменник">
-                                    </div>
-                                    <span id="badge-1v" class="hidden text-xl"></span>
-                                </div>
-                            </div>
-
-                            <!-- 1 е -->
-                            <div id="card-1e" class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 flex items-center justify-between gap-2">
-                                <div class="flex items-center gap-2">
-                                    <span class="font-extrabold text-amber-700 text-lg">е)</span>
-                                    <div class="math-box">
-                                        <span class="frac"><span class="num">18</span><span class="den">23</span></span>
-                                        <span class="mx-1.5 font-bold">:</span>
-                                        <span class="whole">6</span>
-                                        <span class="mx-2 font-bold">=</span>
-                                    </div>
-                                </div>
-                                <div class="flex items-center gap-2">
-                                    <div class="frac-input-group">
-                                        <input type="number" id="q1e_num" placeholder="чис." aria-label="Чисельник 1е">
-                                        <div class="frac-divider"></div>
-                                        <input type="number" id="q1e_den" placeholder="знам." aria-label="Знаменник 1е">
-                                    </div>
-                                    <span id="badge-1e" class="hidden text-xl"></span>
-                                </div>
-                            </div>
-
                         </div>
                     </div>
                 </section>
 
-                <!-- ЗАВДАННЯ 2 -->
-                <section id="card-2" class="bg-white rounded-3xl shadow-md border-2 border-slate-200 overflow-hidden">
-                    <div class="bg-sky-100/80 border-b border-sky-200 px-6 py-3 flex justify-between items-center">
+                <!-- ЗАВДАННЯ 2 — ПРОПОРЦІЇ (2 бали, по 1 б.) -->
+                <section class="bg-white rounded-3xl shadow-md border-2 border-slate-200 overflow-hidden">
+                    <div class="bg-sky-100/80 border-b border-sky-200 px-5 sm:px-6 py-3.5 flex flex-wrap justify-between items-center gap-2">
                         <h2 class="font-extrabold text-sky-950 text-lg flex items-center gap-2">
-                            <span class="bg-amber-400 text-sky-950 w-8 h-8 rounded-xl inline-flex items-center justify-center font-black shadow-sm">2</span>
-                            Задача на знаходження дробу від числа
+                            <span class="bg-amber-400 text-sky-950 w-8 h-8 rounded-xl inline-flex items-center justify-center font-black shadow-sm flex-shrink-0">2</span>
+                            Розв'яжіть пропорції (знайдіть <em>x</em>):
                         </h2>
-                        <span class="bg-sky-700 text-white text-xs font-bold px-3 py-1 rounded-full">2 бали</span>
+                        <span class="bg-sky-700 text-white text-xs font-bold px-3 py-1 rounded-full">2 бали (по 1 б.)</span>
                     </div>
-                    <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <p class="text-slate-800 text-lg font-semibold leading-relaxed">
-                            У класі <strong>28 учнів</strong>, з них
-                            <span class="math-box"><span class="frac"><span class="num">4</span><span class="den">7</span></span></span>
-                            становлять дівчатка. Скільки дівчаток навчається у класі?
-                        </p>
-                        <div class="flex items-center gap-2 flex-shrink-0">
-                            <span class="text-sm font-bold text-slate-600">Відповідь:</span>
-                            <input type="number" id="q2_val" placeholder="?" class="whole-input !w-24">
-                            <span class="text-sm font-bold text-slate-600">дівч.</span>
-                            <span id="badge-2" class="hidden text-xl"></span>
+
+                    <div class="p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- 2а -->
+                        <div id="card-2a" class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="font-extrabold text-amber-700 text-lg">а)</span>
+                                <div class="math-box font-bold">
+                                    <em>x</em>&nbsp;:&nbsp;6&nbsp;=&nbsp;15&nbsp;:&nbsp;18
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-extrabold text-slate-700">x =</span>
+                                <input type="text" inputmode="decimal" id="q2a_val" placeholder="?" aria-label="Відповідь 2а" class="ans-input w-24">
+                                <span id="badge-2a" class="hidden text-xl"></span>
+                            </div>
+                        </div>
+
+                        <!-- 2б -->
+                        <div id="card-2b" class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="font-extrabold text-amber-700 text-lg">б)</span>
+                                <div class="math-box">
+                                    <span class="frac"><span class="num">12</span><span class="den"><em>x</em></span></span>
+                                    <span class="mx-2 font-bold">=</span>
+                                    <span class="frac"><span class="num">4</span><span class="den">7</span></span>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="font-extrabold text-slate-700">x =</span>
+                                <input type="text" inputmode="decimal" id="q2b_val" placeholder="?" aria-label="Відповідь 2б" class="ans-input w-24">
+                                <span id="badge-2b" class="hidden text-xl"></span>
+                            </div>
                         </div>
                     </div>
                 </section>
 
-                <!-- ЗАВДАННЯ 3 -->
+                <!-- ЗАВДАННЯ 3 — ПРЯМА ПРОПОРЦІЙНА ЗАЛЕЖНІСТЬ (2 бали) -->
                 <section id="card-3" class="bg-white rounded-3xl shadow-md border-2 border-slate-200 overflow-hidden">
-                    <div class="bg-sky-100/80 border-b border-sky-200 px-6 py-3 flex justify-between items-center">
+                    <div class="bg-sky-100/80 border-b border-sky-200 px-5 sm:px-6 py-3 flex flex-wrap justify-between items-center gap-2">
                         <h2 class="font-extrabold text-sky-950 text-lg flex items-center gap-2">
-                            <span class="bg-amber-400 text-sky-950 w-8 h-8 rounded-xl inline-flex items-center justify-center font-black shadow-sm">3</span>
-                            Задача на знаходження числа за його дробом
+                            <span class="bg-amber-400 text-sky-950 w-8 h-8 rounded-xl inline-flex items-center justify-center font-black shadow-sm flex-shrink-0">3</span>
+                            Пряма пропорційна залежність
                         </h2>
                         <span class="bg-sky-700 text-white text-xs font-bold px-3 py-1 rounded-full">2 бали</span>
                     </div>
-                    <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <p class="text-slate-800 text-lg font-semibold leading-relaxed">
-                            Турист пройшов <strong>24 км</strong>, що становило
-                            <span class="math-box"><span class="frac"><span class="num">6</span><span class="den">11</span></span></span>
-                            усього маршруту. Яка довжина всього маршруту?
+                    <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <p class="text-slate-800 text-base sm:text-lg font-semibold leading-relaxed">
+                            За <strong>4 години</strong> автомобіль проїхав <strong>260 км</strong>. Скільки кілометрів він проїде за <strong>7 годин</strong>, рухаючись із тією самою швидкістю?
                         </p>
-                        <div class="flex items-center gap-2 flex-shrink-0">
+                        <div class="flex items-center gap-2 flex-shrink-0 self-end sm:self-center">
                             <span class="text-sm font-bold text-slate-600">Відповідь:</span>
-                            <input type="number" id="q3_val" placeholder="?" class="whole-input !w-24">
+                            <input type="text" inputmode="decimal" id="q3_val" placeholder="?" aria-label="Відповідь 3" class="ans-input w-28">
                             <span class="text-sm font-bold text-slate-600">км</span>
                             <span id="badge-3" class="hidden text-xl"></span>
                         </div>
                     </div>
                 </section>
 
-                <!-- ЗАВДАННЯ 4 -->
-                <section id="card-4" class="bg-white rounded-3xl shadow-md border-2 border-slate-200 overflow-hidden">
-                    <div class="bg-sky-100/80 border-b border-sky-200 px-6 py-3 flex justify-between items-center">
+                <!-- ЗАВДАННЯ 4 — МАСШТАБ НА КАРТІ (3 бали, по 1,5 б.) -->
+                <section class="bg-white rounded-3xl shadow-md border-2 border-slate-200 overflow-hidden">
+                    <div class="bg-sky-100/80 border-b border-sky-200 px-5 sm:px-6 py-3.5 flex flex-wrap justify-between items-center gap-2">
                         <h2 class="font-extrabold text-sky-950 text-lg flex items-center gap-2">
-                            <span class="bg-amber-400 text-sky-950 w-8 h-8 rounded-xl inline-flex items-center justify-center font-black shadow-sm">4</span>
-                            Виконайте дії (приклад на всі дії з дробами):
+                            <span class="bg-amber-400 text-sky-950 w-8 h-8 rounded-xl inline-flex items-center justify-center font-black shadow-sm flex-shrink-0">4</span>
+                            Масштаб на карті
                         </h2>
-                        <span class="bg-sky-700 text-white text-xs font-bold px-3 py-1 rounded-full">2 бали</span>
+                        <span class="bg-sky-700 text-white text-xs font-bold px-3 py-1 rounded-full">3 бали (по 1,5 б.)</span>
                     </div>
-                    <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div class="math-box text-xl">
-                            <span class="font-bold text-2xl mr-1">(</span>
-                            <span class="mixed"><span class="whole">4</span><span class="frac"><span class="num">5</span><span class="den">12</span></span></span>
-                            <span class="mx-2 font-bold">−</span>
-                            <span class="mixed"><span class="whole">2</span><span class="frac"><span class="num">7</span><span class="den">8</span></span></span>
-                            <span class="font-bold text-2xl ml-1">)</span>
-                            <span class="mx-2 font-bold">:</span>
-                            <span class="mixed"><span class="whole">1</span><span class="frac"><span class="num">13</span><span class="den">24</span></span></span>
-                            <span class="mx-2 font-bold">=</span>
+
+                    <div class="p-5 sm:p-6 space-y-4">
+                        <!-- 4а -->
+                        <div id="card-4a" class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-start gap-2.5">
+                                <span class="font-extrabold text-amber-700 text-lg">а)</span>
+                                <p class="text-slate-800 text-base sm:text-lg font-semibold leading-relaxed">
+                                    Відстань між двома містами на карті з масштабом <strong>1 : 2 000 000</strong> дорівнює <strong>4,5 см</strong>. Знайдіть реальну відстань у кілометрах.
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-2 flex-shrink-0 self-end sm:self-center">
+                                <input type="text" inputmode="decimal" id="q4a_val" placeholder="?" aria-label="Відповідь 4а" class="ans-input w-24">
+                                <span class="text-sm font-bold text-slate-600">км</span>
+                                <span id="badge-4a" class="hidden text-xl"></span>
+                            </div>
                         </div>
-                        <div class="flex items-center gap-2 flex-shrink-0">
-                            <span class="text-sm font-bold text-slate-600">Відповідь:</span>
-                            <input type="text" id="q4_val" placeholder="?" class="whole-input !w-24">
-                            <span id="badge-4" class="hidden text-xl"></span>
+
+                        <!-- 4б -->
+                        <div id="card-4b" class="p-4 rounded-2xl border-2 border-slate-200 bg-slate-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-start gap-2.5">
+                                <span class="font-extrabold text-amber-700 text-lg">б)</span>
+                                <p class="text-slate-800 text-base sm:text-lg font-semibold leading-relaxed">
+                                    Реальна відстань між селами становить <strong>120 км</strong>. Якою буде відстань на карті з масштабом <strong>1 : 3 000 000</strong> (у сантиметрах)?
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-2 flex-shrink-0 self-end sm:self-center">
+                                <input type="text" inputmode="decimal" id="q4b_val" placeholder="?" aria-label="Відповідь 4б" class="ans-input w-24">
+                                <span class="text-sm font-bold text-slate-600">см</span>
+                                <span id="badge-4b" class="hidden text-xl"></span>
+                            </div>
                         </div>
                     </div>
                 </section>
 
-                <!-- ЗАВДАННЯ 5 -->
+                <!-- ЗАВДАННЯ 5 — ПОДІЛ ЧИСЛА У ДАНОМУ ВІДНОШЕННІ (3 бали) -->
                 <section id="card-5" class="bg-white rounded-3xl shadow-md border-2 border-slate-200 overflow-hidden">
-                    <div class="bg-sky-100/80 border-b border-sky-200 px-6 py-3 flex justify-between items-center">
+                    <div class="bg-sky-100/80 border-b border-sky-200 px-5 sm:px-6 py-3 flex flex-wrap justify-between items-center gap-2">
                         <h2 class="font-extrabold text-sky-950 text-lg flex items-center gap-2">
-                            <span class="bg-amber-400 text-sky-950 w-8 h-8 rounded-xl inline-flex items-center justify-center font-black shadow-sm">5</span>
-                            Текстова задача з дробами та відсотками
+                            <span class="bg-amber-400 text-sky-950 w-8 h-8 rounded-xl inline-flex items-center justify-center font-black shadow-sm flex-shrink-0">5</span>
+                            Поділ числа у даному відношенні
                         </h2>
                         <span class="bg-sky-700 text-white text-xs font-bold px-3 py-1 rounded-full">3 бали</span>
                     </div>
-                    <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <p class="text-slate-800 text-lg font-semibold leading-relaxed">
-                            На складі було <strong>300 кг</strong> фруктів. За перший день продали
-                            <span class="math-box"><span class="frac"><span class="num">2</span><span class="den">5</span></span></span>
-                            усіх фруктів, за другий — <strong>30%</strong> усієї кількості, а за третій день — решту. Скільки кілограмів фруктів продали за третій день?
+                    <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <p class="text-slate-800 text-base sm:text-lg font-semibold leading-relaxed">
+                            Поділіть число <strong>144</strong> у відношенні <strong>3 : 4 : 5</strong>. Запишіть три отримані числа у порядку зростання.
                         </p>
-                        <div class="flex items-center gap-2 flex-shrink-0">
-                            <span class="text-sm font-bold text-slate-600">Відповідь:</span>
-                            <input type="number" id="q5_val" placeholder="?" class="whole-input !w-24">
-                            <span class="text-sm font-bold text-slate-600">кг</span>
+                        <div class="flex items-center gap-2 flex-shrink-0 self-end sm:self-center">
+                            <input type="text" inputmode="numeric" id="q5_a" placeholder="?" aria-label="Перше число 5" class="ans-input w-20">
+                            <span class="font-black text-slate-500">,</span>
+                            <input type="text" inputmode="numeric" id="q5_b" placeholder="?" aria-label="Друге число 5" class="ans-input w-20">
+                            <span class="font-black text-slate-500">,</span>
+                            <input type="text" inputmode="numeric" id="q5_c" placeholder="?" aria-label="Третє число 5" class="ans-input w-20">
                             <span id="badge-5" class="hidden text-xl"></span>
                         </div>
                     </div>
                 </section>
 
-                <!-- ДОДАТКОВЕ ЗАВДАННЯ ВІД КРАБА ГОШІ -->
+                <!-- ДОДАТКОВЕ ЗАВДАННЯ ВІД КРАБА ГОШІ (+2 бонус) -->
                 <section id="card-bonus" class="bg-gradient-to-r from-amber-50 via-yellow-50 to-amber-100/70 rounded-3xl shadow-md border-2 border-dashed border-amber-500 overflow-hidden">
-                    <div class="bg-amber-400/90 px-6 py-3 flex justify-between items-center">
+                    <div class="bg-amber-400/90 px-5 sm:px-6 py-3 flex flex-wrap justify-between items-center gap-2">
                         <h2 class="font-extrabold text-sky-950 text-lg flex items-center gap-2">
                             <span class="text-2xl">🦀</span>
                             Супер-клешня від краба Гоші (додаткове завдання)
                         </h2>
                         <span class="bg-sky-950 text-amber-300 text-xs font-extrabold px-3 py-1 rounded-full">+2 бонусні бали</span>
                     </div>
-                    <div class="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <p class="text-slate-900 text-lg font-bold leading-relaxed">
-                            <strong>30%</strong> від <strong>50%</strong> від числа <em>m</em> дорівнює <strong>7,5</strong>. Знайдіть число <em>m</em>.
+                    <div class="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <p class="text-slate-900 text-base sm:text-lg font-bold leading-relaxed">
+                            Периметр трикутника дорівнює <strong>84 см</strong>, а довжини його сторін відносяться як <strong>3 : 5 : 6</strong>. Знайдіть довжину найбільшої сторони трикутника.
                         </p>
-                        <div class="flex items-center gap-2 flex-shrink-0">
-                            <span class="text-base font-extrabold text-amber-900">m =</span>
-                            <input type="text" id="qBonus_val" placeholder="?" class="whole-input !w-24 !border-amber-500">
+                        <div class="flex items-center gap-2 flex-shrink-0 self-end sm:self-center">
+                            <input type="text" inputmode="decimal" id="qBonus_val" placeholder="?" aria-label="Бонус" class="ans-input w-24 !border-amber-500">
+                            <span class="text-sm font-extrabold text-amber-900">см</span>
                             <span id="badge-bonus" class="hidden text-xl"></span>
                         </div>
                     </div>
@@ -607,7 +498,7 @@
 
                 <!-- ==================== MANDATORY PHOTO UPLOAD SECTION ==================== -->
                 <section id="photoUploadSection" class="bg-white rounded-3xl shadow-xl border-4 border-sky-500 overflow-hidden relative">
-                    <div class="bg-sky-600 text-white px-6 py-4 flex flex-wrap justify-between items-center gap-2">
+                    <div class="bg-sky-600 text-white px-5 sm:px-6 py-4 flex flex-wrap justify-between items-center gap-2">
                         <div class="flex items-center gap-3">
                             <i class="fa-solid fa-camera-retro text-2xl text-amber-300"></i>
                             <div>
@@ -620,7 +511,7 @@
                         </span>
                     </div>
 
-                    <div class="p-6">
+                    <div class="p-5 sm:p-6">
                         <label id="notebookPhotoLabel" for="notebookPhotoInput" onclick="beginSafeFilePick()"
                             class="cursor-pointer block border-3 border-dashed border-sky-400 hover:border-amber-500 bg-sky-50/70 hover:bg-amber-50/50 transition rounded-2xl p-6 text-center group">
                             <div class="w-16 h-16 rounded-2xl bg-sky-100 group-hover:bg-amber-200 text-sky-700 group-hover:text-amber-900 mx-auto flex items-center justify-center text-3xl mb-3 transition shadow-sm">
@@ -630,7 +521,7 @@
                                 Натисни сюди, щоб сфотографувати зошит або вибрати фото
                             </p>
                             <p class="text-xs sm:text-sm text-slate-600 mt-1">
-                                Можна прикріпити від 1 до 4 фотографій своїх стовпчиків та скорочень дробів (JPG, PNG)
+                                Можна прикріпити від 1 до 4 фотографій (JPG, PNG)
                             </p>
                             <input type="file" id="notebookPhotoInput" accept="image/*" multiple class="hidden" onchange="handlePhotoUpload(event)">
                         </label>
@@ -642,7 +533,7 @@
                 <!-- SUBMIT BUTTON -->
                 <div class="text-center pt-2 no-print">
                     <button id="submitTestBtn" onclick="submitAndGradeTest()"
-                        class="w-full sm:w-auto min-w-[320px] bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-sky-950 font-black text-xl px-10 py-4 rounded-2xl shadow-xl hover:shadow-2xl transform hover:-translate-y-0.5 transition flex items-center justify-center gap-3 mx-auto border-2 border-amber-300">
+                        class="w-full sm:w-auto min-w-[300px] bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-sky-950 font-black text-xl px-10 py-4 rounded-2xl shadow-xl hover:shadow-2xl transform hover:-translate-y-0.5 transition flex items-center justify-center gap-3 mx-auto border-2 border-amber-300">
                         <i class="fa-solid fa-check-double text-2xl"></i>
                         <span>Здати роботу та перевірити!</span>
                     </button>
@@ -713,33 +604,31 @@
         </div>
     </div>
 
-    <!-- ==================== JAVASCRIPT & ANTI-CHEAT + CLOUD SYNC ==================== -->
+    <!-- ==================== JAVASCRIPT & ZOOM-FRIENDLY ANTI-CHEAT + CLOUD SYNC ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const cfg = window.GOSHA_CONFIG || {};
-        const TEST_ID = cfg.TEST_ID || 'gosha-math6-droby-v1';
+        const TEST_ID = cfg.TEST_ID || 'gosha-math6-proportsii-v1';
+        const SHORT_SWITCH_GRACE_SECONDS = Number(cfg.SHORT_SWITCH_GRACE_SECONDS || 8);
+        const ZOOM_PAUSE_MAX_SECONDS = Number(cfg.ZOOM_PAUSE_MAX_SECONDS || 45);
         const STORAGE_ANTICHEAT_KEY = `gosha_anticheat_${TEST_ID}`;
         const STORAGE_LOCAL_SUBS_KEY = `gosha_local_submissions_${TEST_ID}`;
 
         // --- Salted Hash Answer Key (no plaintext answers in source) ---
-        const HASH_SALT = 'gosha6_2026_';
+        const HASH_SALT = 'gosha6_prop_2026_';
         const ANSWER_HASHES = {
-            q1a: '53547a10',
-            q1b: '7356d3d0',
-            q1v_mixed: 'e48a4cfe',
-            q1v_imp: '0bbde024',
-            q1v_dec: '0cbd1745',
-            q1g: 'acf938a8',
-            q1d: '6bba5e4c',
-            q1e: '79b0118b',
-            q2: '42d37531',
-            q3: '9def8f4b',
-            q4: '31b326fb',
-            q5: '5a8ed194',
-            bonus: '90efca9d'
+            q1a: '8f0cfffd',
+            q1b: '7b1b976e',
+            q2a: 'ad93056c',
+            q2b: '1e259bf7',
+            q3: '29b72655',
+            q4a: 'c089db6a',
+            q4b: '4d2c8a78',
+            q5: 'fef9f7c8',
+            bonus: '6142e267'
         };
 
         function fnv1a32(str) {
@@ -766,6 +655,17 @@
             return a || 1;
         }
 
+        // --- Device Type Detection ---
+        function detectDeviceType() {
+            const ua = navigator.userAgent || '';
+            const isIpad = /iPad/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+            const isAndroidTablet = /Android/i.test(ua) && !/Mobile/i.test(ua);
+            if (isIpad || isAndroidTablet || /Tablet/i.test(ua)) return 'Планшет';
+            if (/Mobi|Android|iPhone|iPod/i.test(ua)) return 'Телефон';
+            return 'ПК / Ноутбук';
+        }
+        const DEVICE_TYPE = detectDeviceType();
+
         // --- App State ---
         let attachedPhotos = [];
         let currentLightboxRotation = 0;
@@ -778,11 +678,13 @@
         let testSubmitted = false;
         let isPickingFile = false;
         let filePickResetTimer = null;
-        let awayStartMs = null;
-        let blurStartMs = null;
-        let blurCheckTimer = null;
 
-        // Restore persisted anti-cheat state so F5 reload cannot erase violations
+        let isZoomPauseActive = false;
+        let zoomPauseRemaining = 0;
+        let zoomPauseInterval = null;
+        let awayStartMs = null;
+        let awayStartedDuringZoom = false;
+
         let antiCheat = loadAntiCheatState();
 
         function loadAntiCheatState() {
@@ -796,11 +698,10 @@
                             startedAt: parsed.startedAt || null,
                             wasReloaded: Boolean(parsed.startedAt && !parsed.submitted),
                             submitted: Boolean(parsed.submitted),
-                            tabSwitchCount: parsed.tabSwitchCount || 0,
-                            focusLossCount: parsed.focusLossCount || 0,
-                            fullscreenExitCount: parsed.fullscreenExitCount || 0,
+                            suspiciousCount: parsed.suspiciousCount || 0,
+                            zoomPauseCount: parsed.zoomPauseCount || 0,
+                            briefSwitchCount: parsed.briefSwitchCount || 0,
                             totalAwaySeconds: parsed.totalAwaySeconds || 0,
-                            fullscreenSupported: parsed.fullscreenSupported !== false,
                             events: Array.isArray(parsed.events) ? parsed.events : []
                         };
                     }
@@ -811,11 +712,10 @@
                 startedAt: null,
                 wasReloaded: false,
                 submitted: false,
-                tabSwitchCount: 0,
-                focusLossCount: 0,
-                fullscreenExitCount: 0,
+                suspiciousCount: 0,
+                zoomPauseCount: 0,
+                briefSwitchCount: 0,
                 totalAwaySeconds: 0,
-                fullscreenSupported: true,
                 events: []
             };
         }
@@ -823,56 +723,36 @@
         function saveAntiCheatState() {
             try {
                 localStorage.setItem(STORAGE_ANTICHEAT_KEY, JSON.stringify(antiCheat));
-            } catch (e) { /* ignore quota */ }
+            } catch (e) { /* ignore */ }
         }
 
         function nowTimeStr() {
             return new Date().toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
         }
 
-        function totalViolationsCount() {
-            return (antiCheat.tabSwitchCount || 0) + (antiCheat.focusLossCount || 0) + (antiCheat.fullscreenExitCount || 0);
-        }
-
         function updateStatusPills() {
-            const fsPill = document.getElementById('fsStatusPill');
             const cheatPill = document.getElementById('cheatStatusPill');
-            const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
-
             if (!testStarted) {
-                fsPill.className = 'px-3 py-1.5 rounded-full bg-slate-700 text-slate-200 flex items-center gap-1.5';
-                fsPill.innerHTML = '<i class="fa-solid fa-expand"></i><span>Очікування старту</span>';
-            } else if (testSubmitted) {
-                fsPill.className = 'px-3 py-1.5 rounded-full bg-emerald-600 text-white flex items-center gap-1.5';
-                fsPill.innerHTML = '<i class="fa-solid fa-check"></i><span>Роботу здано</span>';
-            } else if (!antiCheat.fullscreenSupported) {
-                fsPill.className = 'px-3 py-1.5 rounded-full bg-sky-700 text-sky-100 flex items-center gap-1.5';
-                fsPill.innerHTML = '<i class="fa-solid fa-mobile-screen"></i><span>Контроль вкладок активний</span>';
-            } else if (isFs) {
-                fsPill.className = 'px-3 py-1.5 rounded-full bg-emerald-600 text-white flex items-center gap-1.5';
-                fsPill.innerHTML = '<i class="fa-solid fa-expand"></i><span>Повний екран активний</span>';
-            } else {
-                fsPill.className = 'px-3 py-1.5 rounded-full bg-red-600 text-white flex items-center gap-1.5 animate-pulse';
-                fsPill.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i><span>Повний екран вимкнено</span>';
+                cheatPill.className = 'px-3 py-1.5 rounded-full bg-slate-700 text-slate-200 flex items-center gap-1.5';
+                cheatPill.innerHTML = '<i class="fa-solid fa-clock"></i><span>Очікування</span>';
+                return;
             }
-
-            const totalV = totalViolationsCount();
-            if (totalV === 0) {
+            if (testSubmitted) {
+                cheatPill.className = 'px-3 py-1.5 rounded-full bg-emerald-600 text-white flex items-center gap-1.5';
+                cheatPill.innerHTML = '<i class="fa-solid fa-check"></i><span>Здано</span>';
+                return;
+            }
+            if (antiCheat.suspiciousCount === 0) {
                 cheatPill.className = 'px-3 py-1.5 rounded-full bg-emerald-600/90 text-white flex items-center gap-1.5';
                 cheatPill.innerHTML = '<i class="fa-solid fa-shield-halved"></i><span>Порушень: 0</span>';
             } else {
                 cheatPill.className = 'px-3 py-1.5 rounded-full bg-red-600 text-white flex items-center gap-1.5';
-                cheatPill.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i><span>Порушень: ${totalV}</span>`;
+                cheatPill.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i><span>Тривалих виходів: ${antiCheat.suspiciousCount}</span>`;
             }
         }
 
         function recordAntiCheatEvent(type, detail) {
-            const eventItem = {
-                type,
-                time: nowTimeStr(),
-                detail
-            };
-            antiCheat.events.push(eventItem);
+            antiCheat.events.push({ type, time: nowTimeStr(), detail });
             if (antiCheat.events.length > 60) {
                 antiCheat.events = antiCheat.events.slice(-60);
             }
@@ -891,7 +771,7 @@
             }
             if (antiCheat.wasReloaded) {
                 resumeNotice.classList.remove('hidden');
-                btnLabel.textContent = 'Повернутися в повний екран і продовжити';
+                btnLabel.textContent = 'Продовжити контрольну роботу';
                 antiCheat.events.push({
                     type: 'page_reload',
                     time: nowTimeStr(),
@@ -902,50 +782,23 @@
             updateStatusPills();
         })();
 
-        // --- Fullscreen Helpers ---
-        async function requestBrowserFullscreen() {
-            const el = document.documentElement;
-            try {
-                if (el.requestFullscreen) {
-                    await el.requestFullscreen();
-                    return true;
-                } else if (el.webkitRequestFullscreen) {
-                    await el.webkitRequestFullscreen();
-                    return true;
-                } else if (el.msRequestFullscreen) {
-                    await el.msRequestFullscreen();
-                    return true;
-                }
-            } catch (err) {
-                console.warn('Fullscreen request declined/unsupported:', err);
-            }
-            return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
-        }
-
-        window.enterFullscreenAndStart = async function() {
+        // --- Start Test (No forced fullscreen) ---
+        window.startTest = function() {
             const gateNameInput = document.getElementById('gateStudentName');
             const name = gateNameInput.value.trim();
             if (!name) {
                 gateNameInput.classList.add('border-red-500', 'shake-error');
                 setTimeout(() => gateNameInput.classList.remove('shake-error'), 500);
                 gateNameInput.focus();
-                showToast("Вкажи своє ім'я!", "Спочатку впиши своє прізвище та ім'я, а потім натискай кнопку старту.");
+                showToast("Вкажи своє ім'я!", "Спочатку впиши своє прізвище та ім'я, а потім натискай кнопку старту.", 'error');
                 return;
             }
-
             document.getElementById('studentName').value = name;
             antiCheat.studentName = name;
             if (!antiCheat.startedAt) {
                 antiCheat.startedAt = nowTimeStr();
             }
             antiCheat.submitted = false;
-
-            const fsEntered = await requestBrowserFullscreen();
-            antiCheat.fullscreenSupported = fsEntered;
-            if (!fsEntered) {
-                recordAntiCheatEvent('fs_unsupported', 'Пристрій/браузер не підтримує примусовий повний екран (контроль вкладок активний)');
-            }
-
             testStarted = true;
             saveAntiCheatState();
 
@@ -954,53 +807,73 @@
             updateStatusPills();
         };
 
-        window.returnToFullscreen = async function() {
-            const ok = await requestBrowserFullscreen();
-            if (ok) {
-                hideFullscreenLock();
-            } else {
-                showToast("Не вдалося увімкнути повний екран", "Натисни клавішу F11 або дозволь повноекранний режим у браузері.");
-            }
-            updateStatusPills();
+        // --- Optional Fullscreen Button (Zero penalties) ---
+        window.toggleOptionalFullscreen = async function() {
+            try {
+                if (document.fullscreenElement || document.webkitFullscreenElement) {
+                    if (document.exitFullscreen) await document.exitFullscreen();
+                    else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
+                } else {
+                    const el = document.documentElement;
+                    if (el.requestFullscreen) await el.requestFullscreen();
+                    else if (el.webkitRequestFullscreen) await el.webkitRequestFullscreen();
+                }
+            } catch (e) { /* ignore */ }
         };
 
-        function showFullscreenLock(isAfterPhoto = false) {
-            const lock = document.getElementById('fullscreenLockOverlay');
-            const main = document.getElementById('studentMainContent');
-            const icon = document.getElementById('fsLockIcon');
-            const title = document.getElementById('fsLockTitle');
-            const msg = document.getElementById('fsLockMessage');
+        function syncOptionalFsLabel() {
+            const lbl = document.getElementById('optionalFsLabel');
+            if (!lbl) return;
+            const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+            lbl.textContent = isFs ? 'Вийти з повного' : 'На весь екран';
+        }
+        document.addEventListener('fullscreenchange', syncOptionalFsLabel);
+        document.addEventListener('webkitfullscreenchange', syncOptionalFsLabel);
 
-            if (isAfterPhoto) {
-                icon.textContent = '📸🦀';
-                title.textContent = 'Фото додано! Поверніться на весь екран';
-                title.className = 'text-xl font-black text-sky-800';
-                msg.textContent = 'Після вибору фото з пристрою повний екран згорнувся. Натисніть кнопку нижче, щоб продовжити роботу без штрафів.';
-            } else {
-                icon.textContent = '🚨🦀';
-                title.textContent = 'Повноекранний режим перервано!';
-                title.className = 'text-xl font-black text-red-700';
-                msg.textContent = 'Ви вийшли з повноекранного режиму під час контрольної роботи. Цю дію зафіксовано у звіті для вчителя.';
+        // --- Zoom Safe Pause Button ---
+        window.toggleZoomPause = function() {
+            if (!testStarted || testSubmitted) return;
+            if (isZoomPauseActive) {
+                window.endZoomPause();
+                return;
             }
+            isZoomPauseActive = true;
+            zoomPauseRemaining = ZOOM_PAUSE_MAX_SECONDS;
+            antiCheat.zoomPauseCount += 1;
+            recordAntiCheatEvent('zoom_pause', `Увімкнено безпечну паузу Zoom (до ${ZOOM_PAUSE_MAX_SECONDS} с)`);
 
-            main.classList.add('test-locked');
-            lock.classList.remove('hidden');
-            lock.classList.add('flex');
-        }
+            document.getElementById('zoomCountdown').textContent = zoomPauseRemaining;
+            document.getElementById('zoomPauseBanner').classList.remove('hidden');
+            const btn = document.getElementById('zoomPauseBtn');
+            btn.className = 'px-3 py-1.5 rounded-full bg-amber-400 text-sky-950 flex items-center gap-1.5 shadow transition';
+            btn.innerHTML = '<span>🎙️ Пауза Zoom активна</span>';
 
-        function hideFullscreenLock() {
-            const lock = document.getElementById('fullscreenLockOverlay');
-            const main = document.getElementById('studentMainContent');
-            lock.classList.add('hidden');
-            lock.classList.remove('flex');
-            main.classList.remove('test-locked');
-        }
+            if (zoomPauseInterval) clearInterval(zoomPauseInterval);
+            zoomPauseInterval = setInterval(() => {
+                zoomPauseRemaining -= 1;
+                document.getElementById('zoomCountdown').textContent = Math.max(0, zoomPauseRemaining);
+                if (zoomPauseRemaining <= 0) {
+                    window.endZoomPause();
+                }
+            }, 1000);
+        };
+
+        window.endZoomPause = function() {
+            isZoomPauseActive = false;
+            if (zoomPauseInterval) {
+                clearInterval(zoomPauseInterval);
+                zoomPauseInterval = null;
+            }
+            document.getElementById('zoomPauseBanner').classList.add('hidden');
+            const btn = document.getElementById('zoomPauseBtn');
+            btn.className = 'px-3 py-1.5 rounded-full bg-sky-600 hover:bg-sky-500 text-white flex items-center gap-1.5 shadow transition';
+            btn.innerHTML = '<span>🎙️ Я в Zoom</span>';
+        };
 
         // --- Safe Grace Window for Notebook Photo Picker / Mobile Camera ---
         window.beginSafeFilePick = function() {
             isPickingFile = true;
             if (filePickResetTimer) clearTimeout(filePickResetTimer);
-            // Failsafe auto-reset in 60 seconds if user cancels abnormally
             filePickResetTimer = setTimeout(() => {
                 isPickingFile = false;
             }, 60000);
@@ -1011,38 +884,17 @@
             if (filePickResetTimer) clearTimeout(filePickResetTimer);
             filePickResetTimer = setTimeout(() => {
                 isPickingFile = false;
-                if (testStarted && !testSubmitted && antiCheat.fullscreenSupported) {
-                    const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
-                    if (!isFs) {
-                        showFullscreenLock(true);
-                    }
-                }
-            }, 1200);
+            }, 1500);
         }
 
-        // --- Anti-Cheat Listeners ---
-        function onFullscreenChanged() {
-            updateStatusPills();
-            if (!testStarted || testSubmitted || !antiCheat.fullscreenSupported) return;
-            const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
-            if (!isFs) {
-                if (isPickingFile) {
-                    showFullscreenLock(true);
-                } else {
-                    antiCheat.fullscreenExitCount += 1;
-                    recordAntiCheatEvent('fullscreen_exit', 'Вихід із повноекранного режиму');
-                    showFullscreenLock(false);
-                }
-            } else {
-                hideFullscreenLock();
-            }
-        }
+        window.addEventListener('focus', () => {
+            if (isPickingFile) endSafeFilePickSoon();
+        });
 
-        document.addEventListener('fullscreenchange', onFullscreenChanged);
-        document.addEventListener('webkitfullscreenchange', onFullscreenChanged);
-
+        // --- Soft Anti-Cheat: visibilitychange ONLY (no window.blur penalty for Zoom overlay) ---
         document.addEventListener('visibilitychange', () => {
             if (!testStarted || testSubmitted) return;
+
             if (isPickingFile) {
                 if (!document.hidden) endSafeFilePickSoon();
                 return;
@@ -1050,58 +902,35 @@
 
             if (document.hidden) {
                 awayStartMs = Date.now();
-                blurStartMs = null; // avoid double counting blur + visibilitychange
-                if (blurCheckTimer) clearTimeout(blurCheckTimer);
-                antiCheat.tabSwitchCount += 1;
-                recordAntiCheatEvent('tab_switch', 'Перемикання вкладки або згортання браузера');
+                awayStartedDuringZoom = isZoomPauseActive;
             } else if (awayStartMs !== null) {
                 const awaySec = Math.max(1, Math.round((Date.now() - awayStartMs) / 1000));
                 awayStartMs = null;
                 antiCheat.totalAwaySeconds += awaySec;
-                const lastEvt = antiCheat.events[antiCheat.events.length - 1];
-                if (lastEvt && lastEvt.type === 'tab_switch') {
-                    lastEvt.detail = `Перемикання вкладки (відсутній ${awaySec} с)`;
-                }
-                saveAntiCheatState();
-                updateStatusPills();
-                showToast(
-                    `Увага! Перемикання вкладки (#${antiCheat.tabSwitchCount})`,
-                    `Зафіксовано вихід зі сторінки на ${awaySec} с. Всі перемикання передаються вчителю!`
-                );
-            }
-        });
 
-        window.addEventListener('blur', () => {
-            if (!testStarted || testSubmitted || isPickingFile) return;
-            if (blurCheckTimer) clearTimeout(blurCheckTimer);
-            blurCheckTimer = setTimeout(() => {
-                // Only count as separate focus loss if tab did NOT become hidden (e.g. split-screen / second window)
-                if (!document.hidden && !isPickingFile && testStarted && !testSubmitted) {
-                    blurStartMs = Date.now();
-                    antiCheat.focusLossCount += 1;
-                    recordAntiCheatEvent('focus_loss', 'Перехід в інше вікно / програму');
+                if (awayStartedDuringZoom || isZoomPauseActive) {
+                    recordAntiCheatEvent('zoom_return', `Перехід у Zoom під час безпечної паузи (${awaySec} с)`);
+                    awayStartedDuringZoom = false;
+                    return;
+                }
+
+                if (awaySec <= SHORT_SWITCH_GRACE_SECONDS) {
+                    antiCheat.briefSwitchCount += 1;
+                    recordAntiCheatEvent('brief_switch', `Коротке перемикання — можливо Zoom (${awaySec} с)`);
                     showToast(
-                        `Увага! Втрата фокусу (#${antiCheat.focusLossCount})`,
-                        'Не відкривайте сторонні вікна чи калькулятор! Це зафіксовано у звіті.'
+                        'Нагадування від краба Гоші 🎙️',
+                        `Ти вийшов зі сторінки на ${awaySec} с (це не порушення). Якщо переходиш у Zoom — натискай кнопку «🎙️ Я в Zoom» угорі!`,
+                        'info'
+                    );
+                } else {
+                    antiCheat.suspiciousCount += 1;
+                    recordAntiCheatEvent('suspicious_away', `Тривалий вихід зі сторінки (${awaySec} с)`);
+                    showToast(
+                        `Увага! Тривалий вихід зі сторінки (${awaySec} с)`,
+                        'Вихід довше 8 секунд без паузи Zoom зафіксовано у звіті для вчителя.',
+                        'error'
                     );
                 }
-            }, 250);
-        });
-
-        window.addEventListener('focus', () => {
-            if (isPickingFile) {
-                endSafeFilePickSoon();
-                return;
-            }
-            if (blurStartMs !== null) {
-                const awaySec = Math.max(1, Math.round((Date.now() - blurStartMs) / 1000));
-                blurStartMs = null;
-                antiCheat.totalAwaySeconds += awaySec;
-                const lastEvt = antiCheat.events[antiCheat.events.length - 1];
-                if (lastEvt && lastEvt.type === 'focus_loss') {
-                    lastEvt.detail = `Перехід в інше вікно (${awaySec} с)`;
-                }
-                saveAntiCheatState();
             }
         });
 
@@ -1117,15 +946,15 @@
             const key = e.key.toLowerCase();
             if (e.key === 'F12' || ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c'].includes(key)) || ((e.ctrlKey || e.metaKey) && key === 'u')) {
                 e.preventDefault();
-                showToast('Інструменти розробника заблоковано', 'Краб Гоша просить розв’язувати завдання самостійно! 🦀');
+                showToast('Інструменти розробника заблоковано', 'Краб Гоша просить розв’язувати завдання самостійно! 🦀', 'error');
             }
             if ((e.ctrlKey || e.metaKey) && key === 'c' && document.activeElement?.tagName !== 'INPUT') {
                 e.preventDefault();
-                showToast('Копіювання вимкнено', 'Розв’язуйте приклади у своєму зошиті!');
+                showToast('Копіювання вимкнено', 'Розв’язуйте приклади у своєму зошиті!', 'info');
             }
         });
 
-        // --- Initialize Cloud Sync if configured ---
+        // --- Initialize Cloud Sync (Firebase fallback if configured) ---
         async function initCloudSync() {
             try {
                 const fb = cfg.FIREBASE_CONFIG;
@@ -1137,15 +966,26 @@
                     cloudReady = true;
                 }
             } catch (err) {
-                console.warn('Локальний режим роботи (Firebase не підключено):', err);
+                console.warn('Firebase не підключено:', err);
             }
         }
         initCloudSync();
 
         // --- Toast Notification ---
-        window.showToast = function(title, message) {
-            document.getElementById('goshaToastTitle').textContent = title;
+        window.showToast = function(title, message, variant = 'error') {
+            const card = document.getElementById('goshaToastCard');
+            const titleEl = document.getElementById('goshaToastTitle');
+            titleEl.textContent = title;
             document.getElementById('goshaToastMsg').textContent = message;
+
+            if (variant === 'info') {
+                card.className = 'bg-sky-50 border-l-8 border-sky-500 rounded-2xl shadow-2xl p-4 flex items-start gap-3 ring-2 ring-sky-200';
+                titleEl.className = 'font-extrabold text-sky-900 text-sm uppercase';
+            } else {
+                card.className = 'bg-amber-50 border-l-8 border-red-500 rounded-2xl shadow-2xl p-4 flex items-start gap-3 ring-2 ring-red-200';
+                titleEl.className = 'font-extrabold text-red-800 text-sm uppercase';
+            }
+
             const toast = document.getElementById('goshaToast');
             toast.classList.remove('hidden');
             setTimeout(() => {
@@ -1192,7 +1032,7 @@
 
             for (const file of files) {
                 if (attachedPhotos.length >= 4) {
-                    showToast("Ліміт фотографій", "Можна прикріпити максимум 4 фотографії зошита!");
+                    showToast("Ліміт фотографій", "Можна прикріпити максимум 4 фотографії зошита!", 'info');
                     break;
                 }
                 try {
@@ -1271,92 +1111,43 @@
         // --- Math Answer Evaluation Helpers (Hashed Verification) ---
         function parseFlexibleNumber(str) {
             if (!str) return NaN;
-            const cleaned = String(str).trim().replace(',', '.');
+            const cleaned = String(str).trim().replace(/\s+/g, '').replace(',', '.');
+            if (cleaned.includes(':')) {
+                const parts = cleaned.split(':');
+                if (parts.length === 2) {
+                    const a = parseFloat(parts[0]);
+                    const b = parseFloat(parts[1]);
+                    if (!isNaN(a) && !isNaN(b) && b !== 0) return a / b;
+                }
+            }
             if (cleaned.includes('/')) {
                 const parts = cleaned.split('/');
                 if (parts.length === 2) {
-                    const n = parseFloat(parts[0]);
-                    const d = parseFloat(parts[1]);
-                    if (!isNaN(n) && !isNaN(d) && d !== 0) return n / d;
+                    const a = parseFloat(parts[0]);
+                    const b = parseFloat(parts[1]);
+                    if (!isNaN(a) && !isNaN(b) && b !== 0) return a / b;
                 }
             }
             return parseFloat(cleaned);
         }
 
-        function checkSimpleFraction(key, numInputId, denInputId, maxPoints) {
-            const rawN = document.getElementById(numInputId).value.trim();
-            const rawD = document.getElementById(denInputId).value.trim();
-            const n = parseInt(rawN, 10);
-            const d = parseInt(rawD, 10);
+        function checkRatio1A(maxPoints) {
+            const rawL = document.getElementById('q1a_left').value.trim();
+            const rawR = document.getElementById('q1a_right').value.trim();
+            const a = parseInt(rawL, 10);
+            const b = parseInt(rawR, 10);
 
-            if (isNaN(n) || isNaN(d) || d <= 0 || n <= 0) {
-                return { points: 0, status: 'wrong', userStr: rawN || rawD ? `${rawN}/${rawD}` : '—', note: 'Не заповнено або некоректний дріб' };
+            if (isNaN(a) || isNaN(b) || a <= 0 || b <= 0) {
+                return { points: 0, status: 'wrong', userStr: rawL || rawR ? `${rawL}:${rawR}` : '—', note: 'Не заповнено або некоректне відношення' };
             }
-            if (matchesHash(key, `${n}/${d}`)) {
-                return { points: maxPoints, status: 'correct', userStr: `${n}/${d}`, note: 'Правильно!' };
+            if (matchesHash('q1a', `${a}:${b}`)) {
+                return { points: maxPoints, status: 'correct', userStr: `${a}:${b}`, note: 'Правильно!' };
             }
-            const g = gcd(n, d);
-            const rn = n / g;
-            const rd = d / g;
-            if (g > 1 && matchesHash(key, `${rn}/${rd}`)) {
-                const half = Math.round((maxPoints / 2) * 100) / 100;
-                return { points: half, status: 'partial', userStr: `${n}/${d}`, note: 'Дріб правильний, але не скорочений!' };
+            const g = gcd(a, b);
+            if (g > 1 && matchesHash('q1a', `${a / g}:${b / g}`)) {
+                return { points: 0.5, status: 'partial', userStr: `${a}:${b}`, note: 'Відношення правильне, але не скорочене до найпростішого вигляду' };
             }
-            return { points: 0, status: 'wrong', userStr: `${n}/${d}`, note: 'Помилка в обчисленнях' };
-        }
-
-        function checkQuestion1V(maxPoints) {
-            const wRaw = document.getElementById('q1v_whole').value.trim();
-            const nRaw = document.getElementById('q1v_num').value.trim();
-            const dRaw = document.getElementById('q1v_den').value.trim();
-
-            if (wRaw && !nRaw && !dRaw) {
-                const val = parseFlexibleNumber(wRaw);
-                if (!isNaN(val)) {
-                    const norm = String(Math.round(val * 1e6) / 1e6);
-                    if (matchesHash('q1v_dec', norm)) {
-                        return { points: maxPoints, status: 'correct', userStr: wRaw, note: 'Правильно!' };
-                    }
-                }
-                return { points: 0, status: 'wrong', userStr: wRaw, note: 'Помилка в обчисленнях' };
-            }
-
-            if (!wRaw && nRaw && dRaw) {
-                const n = parseInt(nRaw, 10);
-                const d = parseInt(dRaw, 10);
-                if (!isNaN(n) && !isNaN(d) && d > 0 && n > 0) {
-                    if (matchesHash('q1v_imp', `${n}/${d}`)) {
-                        return { points: maxPoints, status: 'correct', userStr: `${n}/${d}`, note: 'Правильно (неправильний дріб)' };
-                    }
-                    const g = gcd(n, d);
-                    if (g > 1 && matchesHash('q1v_imp', `${n / g}/${d / g}`)) {
-                        return { points: 0.25, status: 'partial', userStr: `${n}/${d}`, note: 'Не скорочено / не виділено цілу частину' };
-                    }
-                }
-                return { points: 0, status: 'wrong', userStr: `${nRaw}/${dRaw}`, note: 'Помилка в обчисленнях' };
-            }
-
-            const w = parseInt(wRaw, 10);
-            const n = parseInt(nRaw, 10);
-            const d = parseInt(dRaw, 10);
-            if (!isNaN(w) && !isNaN(n) && !isNaN(d) && d > 0 && n > 0) {
-                if (matchesHash('q1v_mixed', `${w}+${n}/${d}`)) {
-                    return { points: maxPoints, status: 'correct', userStr: `${w} ${n}/${d}`, note: 'Правильно!' };
-                }
-                const g = gcd(n, d);
-                if (g > 1 && matchesHash('q1v_mixed', `${w}+${n / g}/${d / g}`)) {
-                    return { points: 0.25, status: 'partial', userStr: `${w} ${n}/${d}`, note: 'Дробову частину можна скоротити' };
-                }
-                // Check improper mixed form (e.g. total value equals 4.5)
-                const totalNum = w * d + n;
-                const tg = gcd(totalNum, d);
-                if (matchesHash('q1v_imp', `${totalNum / tg}/${d / tg}`)) {
-                    return { points: 0.25, status: 'partial', userStr: `${w} ${n}/${d}`, note: 'Правильне значення, але не зведено до правильного мішаного числа' };
-                }
-                return { points: 0, status: 'wrong', userStr: `${w} ${n}/${d}`, note: 'Помилка в обчисленнях' };
-            }
-
-            return { points: 0, status: 'wrong', userStr: '—', note: 'Не заповнено' };
+            return { points: 0, status: 'wrong', userStr: `${a}:${b}`, note: 'Помилка в обчисленнях' };
         }
 
         function checkSingleValue(key, inputId, maxPoints, unit = '') {
@@ -1372,6 +1163,30 @@
                 }
             }
             return { points: 0, status: 'wrong', userStr: `${raw}${unit}`, note: 'Помилка в обчисленнях' };
+        }
+
+        function checkTriple5(maxPoints) {
+            const r1 = document.getElementById('q5_a').value.trim();
+            const r2 = document.getElementById('q5_b').value.trim();
+            const r3 = document.getElementById('q5_c').value.trim();
+            if (!r1 && !r2 && !r3) {
+                return { points: 0, status: 'wrong', userStr: '—', note: 'Не заповнено' };
+            }
+            const n1 = parseFlexibleNumber(r1);
+            const n2 = parseFlexibleNumber(r2);
+            const n3 = parseFlexibleNumber(r3);
+            const displayStr = `${r1 || '?'}, ${r2 || '?'}, ${r3 || '?'}`;
+            if (isNaN(n1) || isNaN(n2) || isNaN(n3)) {
+                return { points: 0, status: 'wrong', userStr: displayStr, note: 'Заповніть усі три числа' };
+            }
+            const sorted = [n1, n2, n3]
+                .sort((x, y) => x - y)
+                .map(v => String(Math.round(v * 1e6) / 1e6))
+                .join(',');
+            if (matchesHash('q5', sorted)) {
+                return { points: maxPoints, status: 'correct', userStr: displayStr, note: 'Правильно!' };
+            }
+            return { points: 0, status: 'wrong', userStr: displayStr, note: 'Помилка в обчисленнях' };
         }
 
         function highlightTaskCard(cardId, badgeId, status) {
@@ -1404,7 +1219,7 @@
                 nameCard.classList.add('border-red-500', 'shake-error');
                 setTimeout(() => nameCard.classList.remove('shake-error'), 600);
                 nameInput.focus();
-                showToast("Вкажи своє ім'я!", "Краб Гоша просить підписати роботу: впиши своє прізвище та ім'я у верхньому полі! 🦀✍️");
+                showToast("Вкажи своє ім'я!", "Краб Гоша просить підписати роботу: впиши своє прізвище та ім'я у верхньому полі! 🦀✍️", 'error');
                 return;
             }
 
@@ -1416,65 +1231,53 @@
                 photoSec.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 showToast(
                     "Стоп-клешня! Немає фото зошита 📸",
-                    "Спочатку прикріпи фото своїх обчислень у зошиті, інакше робота не зараховується! 🦀"
+                    "Спочатку прикріпи фото своїх обчислень у зошиті, інакше робота не зараховується! 🦀",
+                    'error'
                 );
                 return;
             }
 
             const results = {
-                q1a: { label: '1а) 8/15 × 5/12', ...checkSimpleFraction('q1a', 'q1a_num', 'q1a_den', 0.5), max: 0.5 },
-                q1b: { label: '1б) 5/9 × 18', ...checkSingleValue('q1b', 'q1b_val', 0.5), max: 0.5 },
-                q1v: { label: '1в) 3 3/7 × 1 5/16', ...checkQuestion1V(0.5), max: 0.5 },
-                q1g: { label: '1г) 14/27 : 7/9', ...checkSimpleFraction('q1g', 'q1g_num', 'q1g_den', 0.5), max: 0.5 },
-                q1d: { label: '1д) 5 1/4 : 1 3/4', ...checkSingleValue('q1d', 'q1d_val', 0.5), max: 0.5 },
-                q1e: { label: '1е) 18/23 : 6', ...checkSimpleFraction('q1e', 'q1e_num', 'q1e_den', 0.5), max: 0.5 },
-                q2:  { label: '2) Дівчатка у класі', ...checkSingleValue('q2', 'q2_val', 2, ' дівч.'), max: 2 },
-                q3:  { label: '3) Довжина маршруту', ...checkSingleValue('q3', 'q3_val', 2, ' км'), max: 2 },
-                q4:  { label: '4) Виконайте дії з дробами', ...checkSingleValue('q4', 'q4_val', 2), max: 2 },
-                q5:  { label: '5) Залишок фруктів (3-й день)', ...checkSingleValue('q5', 'q5_val', 3, ' кг'), max: 3 },
-                bonus: { label: '🦀 Супер-клешня (число m)', ...checkSingleValue('bonus', 'qBonus_val', 2), max: 2 }
+                q1a: { label: '1а) Спростити 24 : 36', ...checkRatio1A(1), max: 1 },
+                q1b: { label: '1б) Відношення 1,5 м до 30 см', ...checkSingleValue('q1b', 'q1b_val', 1), max: 1 },
+                q2a: { label: '2а) Пропорція x : 6 = 15 : 18', ...checkSingleValue('q2a', 'q2a_val', 1), max: 1 },
+                q2b: { label: '2б) Пропорція 12/x = 4/7', ...checkSingleValue('q2b', 'q2b_val', 1), max: 1 },
+                q3:  { label: '3) Автомобіль (7 год)', ...checkSingleValue('q3', 'q3_val', 2, ' км'), max: 2 },
+                q4a: { label: '4а) Масштаб 1 : 2 000 000', ...checkSingleValue('q4a', 'q4a_val', 1.5, ' км'), max: 1.5 },
+                q4b: { label: '4б) Масштаб 1 : 3 000 000', ...checkSingleValue('q4b', 'q4b_val', 1.5, ' см'), max: 1.5 },
+                q5:  { label: '5) Поділ 144 у відношенні 3:4:5', ...checkTriple5(3), max: 3 },
+                bonus: { label: '🦀 Супер-клешня (найбільша сторона)', ...checkSingleValue('bonus', 'qBonus_val', 2, ' см'), max: 2 }
             };
 
             highlightTaskCard('card-1a', 'badge-1a', results.q1a.status);
             highlightTaskCard('card-1b', 'badge-1b', results.q1b.status);
-            highlightTaskCard('card-1v', 'badge-1v', results.q1v.status);
-            highlightTaskCard('card-1g', 'badge-1g', results.q1g.status);
-            highlightTaskCard('card-1d', 'badge-1d', results.q1d.status);
-            highlightTaskCard('card-1e', 'badge-1e', results.q1e.status);
-            highlightTaskCard('card-2', 'badge-2', results.q2.status);
+            highlightTaskCard('card-2a', 'badge-2a', results.q2a.status);
+            highlightTaskCard('card-2b', 'badge-2b', results.q2b.status);
             highlightTaskCard('card-3', 'badge-3', results.q3.status);
-            highlightTaskCard('card-4', 'badge-4', results.q4.status);
+            highlightTaskCard('card-4a', 'badge-4a', results.q4a.status);
+            highlightTaskCard('card-4b', 'badge-4b', results.q4b.status);
             highlightTaskCard('card-5', 'badge-5', results.q5.status);
             highlightTaskCard('card-bonus', 'badge-bonus', results.bonus.status);
 
-            const mainKeys = ['q1a', 'q1b', 'q1v', 'q1g', 'q1d', 'q1e', 'q2', 'q3', 'q4', 'q5'];
+            const mainKeys = ['q1a', 'q1b', 'q2a', 'q2b', 'q3', 'q4a', 'q4b', 'q5'];
             const baseScore = mainKeys.reduce((acc, k) => acc + results[k].points, 0);
             const bonusScore = results.bonus.points;
             const finalGrade12 = Math.min(12, Math.round((baseScore + bonusScore) * 100) / 100);
             const nowStr = new Date().toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
 
-            // Finalize anti-cheat & release fullscreen lock
+            window.endZoomPause();
             testSubmitted = true;
             antiCheat.submitted = true;
             antiCheat.studentName = studentName;
             saveAntiCheatState();
             updateStatusPills();
 
-            if (document.fullscreenElement || document.webkitFullscreenElement) {
-                try {
-                    if (document.exitFullscreen) await document.exitFullscreen();
-                    else if (document.webkitExitFullscreen) await document.webkitExitFullscreen();
-                } catch (e) { /* ignore */ }
-            }
-
-            // Lock inputs so student cannot edit after grading
             document.querySelectorAll('#tasksContainer input').forEach(inp => inp.disabled = true);
             document.getElementById('submitTestBtn').disabled = true;
             document.getElementById('submitTestBtn').classList.add('opacity-60', 'cursor-not-allowed');
 
-            // Populate Student Result Card
             document.getElementById('resultStudentName').textContent = studentName;
-            document.getElementById('resultTimestamp').textContent = `Здано о ${nowStr} • Прикріплено фото: ${attachedPhotos.length} шт.`;
+            document.getElementById('resultTimestamp').textContent = `Здано о ${nowStr} • Пристрій: ${DEVICE_TYPE} • Фото: ${attachedPhotos.length} шт.`;
             document.getElementById('resultTotalScore').textContent = `${finalGrade12} / 12`;
             document.getElementById('resultBonusText').textContent = bonusScore > 0
                 ? `(Основні завдання: ${baseScore} б. + Супер-клешня: +${bonusScore} б.)`
@@ -1482,21 +1285,20 @@
 
             const banner = document.getElementById('resultFeedbackBanner');
             if (finalGrade12 >= 10) {
-                banner.textContent = "🦀 «Неймовірно! Краб Гоша аплодує обома клешнями! Ти справжній капітан дробів!»";
+                banner.textContent = "🦀 «Неймовірно! Краб Гоша аплодує обома клешнями! Ти справжній майстер пропорцій і масштабів!»";
             } else if (finalGrade12 >= 7) {
-                banner.textContent = "🦀 «Чудова робота! Більшість дробів підкорено, а вчитель перегляне фото твого зошита!»";
+                banner.textContent = "🦀 «Чудова робота! Більшість завдань виконано правильно, а вчитель перегляне фото твого зошита!»";
             } else {
-                banner.textContent = "🦀 «Дякую за старання! Вчитель обов'язково подивиться твої розв'язки на фото у зошиті й підкаже, де сховалася помилка!»";
+                banner.textContent = "🦀 «Дякую за старання! Вчитель обов'язково подивиться твої розв'язки на фото у зошиті й допоможе розібратися!»";
             }
 
-            const totalV = totalViolationsCount();
             const acSummaryEl = document.getElementById('resultAntiCheatSummary');
-            if (totalV === 0) {
+            if (antiCheat.suspiciousCount === 0) {
                 acSummaryEl.className = 'p-3.5 rounded-2xl border bg-emerald-50 border-emerald-300 text-emerald-900 text-xs sm:text-sm font-bold flex flex-wrap items-center justify-between gap-2';
-                acSummaryEl.innerHTML = '<span><i class="fa-solid fa-shield-check text-emerald-600 mr-1.5"></i>Контроль активності: порушень не зафіксовано (робота виконана чесно).</span>';
+                acSummaryEl.innerHTML = `<span><i class="fa-solid fa-shield-check text-emerald-600 mr-1.5"></i>Контроль активності: порушень не зафіксовано (пауз Zoom: ${antiCheat.zoomPauseCount}, коротких: ${antiCheat.briefSwitchCount}).</span>`;
             } else {
                 acSummaryEl.className = 'p-3.5 rounded-2xl border bg-amber-50 border-amber-400 text-amber-950 text-xs sm:text-sm font-bold flex flex-wrap items-center justify-between gap-2';
-                acSummaryEl.innerHTML = `<span><i class="fa-solid fa-triangle-exclamation text-amber-600 mr-1.5"></i>Журнал активності передано вчителю: перемикань вкладки — ${antiCheat.tabSwitchCount}, втрат фокусу — ${antiCheat.focusLossCount}, виходів з повного екрана — ${antiCheat.fullscreenExitCount}.</span>`;
+                acSummaryEl.innerHTML = `<span><i class="fa-solid fa-triangle-exclamation text-amber-600 mr-1.5"></i>Журнал активності передано вчителю: тривалих виходів (&gt;${SHORT_SWITCH_GRACE_SECONDS} с) — ${antiCheat.suspiciousCount}, пауз Zoom — ${antiCheat.zoomPauseCount}.</span>`;
             }
 
             const breakdownEl = document.getElementById('resultBreakdownGrid');
@@ -1519,6 +1321,7 @@
 
             const submissionRecord = {
                 studentName,
+                deviceType: DEVICE_TYPE,
                 baseScore,
                 bonusScore,
                 finalGrade12,
@@ -1528,25 +1331,22 @@
                 photos: attachedPhotos,
                 antiCheat: {
                     startedAt: antiCheat.startedAt,
-                    tabSwitchCount: antiCheat.tabSwitchCount,
-                    focusLossCount: antiCheat.focusLossCount,
-                    fullscreenExitCount: antiCheat.fullscreenExitCount,
+                    suspiciousCount: antiCheat.suspiciousCount,
+                    zoomPauseCount: antiCheat.zoomPauseCount,
+                    briefSwitchCount: antiCheat.briefSwitchCount,
                     totalAwaySeconds: antiCheat.totalAwaySeconds,
-                    fullscreenSupported: antiCheat.fullscreenSupported,
                     wasReloaded: antiCheat.wasReloaded,
                     events: antiCheat.events
                 }
             };
             lastSubmissionRecord = submissionRecord;
 
-            // Always save locally as same-browser fallback
             try {
                 const existing = JSON.parse(localStorage.getItem(STORAGE_LOCAL_SUBS_KEY) || '[]');
                 existing.unshift(submissionRecord);
                 localStorage.setItem(STORAGE_LOCAL_SUBS_KEY, JSON.stringify(existing.slice(0, 30)));
             } catch (e) { /* ignore quota */ }
 
-            // Save to Google Drive (Apps Script) and/or Firebase Firestore if configured
             const cloudNote = document.getElementById('cloudSaveNote');
             cloudNote.innerHTML = '<i class="fa-solid fa-spinner fa-spin text-sky-600 mr-1"></i> Надсилання роботи та фото зошита вчителю...';
             const resultCard = document.getElementById('studentResultCard');
